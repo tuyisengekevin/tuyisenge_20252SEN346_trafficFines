@@ -12,10 +12,11 @@ Phase VII requires the complete repository, a live innovation connected to the u
 - [ ] Phase IV data load, tests and query-plan evidence executed and captured.
 - [x] Phase V scripts and design answers added; compile/test still pending.
 - [x] Phase VI trigger, audit, role and test scripts added; execution/TKPROF evidence still pending.
+- [x] Power BI selected as the Phase 0 innovation; build guide and read-only Oracle dashboard queries added.
 - [ ] Power BI live Oracle dashboard built, connected and screenshotted.
 - [x] Editable data pipeline Mermaid source added.
-- [ ] Export final pipeline as docs/pipeline/data_pipeline.png.
-- [ ] Create final presentation PPTX using docs/presentation/final_presentation_outline.md.
+- [ ] Export final pipeline as docs/pipeline/data_pipeline.png (the editable Mermaid and SVG sources are present).
+- [ ] Create final presentation PPTX using docs/presentation/final_presentation_outline.md (the existing PPTX is the proposal presentation).
 - [ ] Complete screenshots and live demo rehearsal.
 
 ## Challenges and future work
