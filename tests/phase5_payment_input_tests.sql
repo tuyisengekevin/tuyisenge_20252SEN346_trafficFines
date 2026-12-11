@@ -30,7 +30,7 @@ BEGIN
     END;
 
     BEGIN
-        V_AMOUNT := 999999999;
+        V_AMOUNT := 99999999.99;
         PRC_VALIDATE_PAYMENT_INPUT(V_TICKET, V_AMOUNT, V_MESSAGE);
         RAISE_APPLICATION_ERROR(-20912, 'FAIL: overpayment was accepted.');
     EXCEPTION
