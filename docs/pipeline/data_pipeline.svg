@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+<defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="#344563"/></marker></defs>
+<rect width="1400" height="900" fill="#ffffff"/>
+<text x="700" y="55" text-anchor="middle" font-family="Arial" font-size="34" font-weight="bold" fill="#172B4D">TRAFFIC FINES PROJECT — DATA PIPELINE</text>
+<text x="700" y="95" text-anchor="middle" font-family="Arial" font-size="20" fill="#45546A">Source data → normalized Oracle database → PL/SQL controls → live analytics</text>
+<g font-family="Arial" fill="#172B4D" stroke="#344563" stroke-width="3">
+<rect x="60" y="150" width="330" height="170" rx="18" fill="#EAF2FF"/><rect x="535" y="150" width="330" height="170" rx="18" fill="#EAF7F0"/><rect x="1010" y="150" width="330" height="170" rx="18" fill="#F3F0FF"/>
+<rect x="1010" y="470" width="330" height="170" rx="18" fill="#FFF4E5"/><rect x="535" y="470" width="330" height="170" rx="18" fill="#EAF7F0"/><rect x="60" y="470" width="330" height="170" rx="18" fill="#FDECEC"/>
+<rect x="60" y="735" width="330" height="125" rx="18" fill="#EAF2FF"/><rect x="1010" y="735" width="330" height="125" rx="18" fill="#F3F0FF"/>
+</g>
+<g font-family="Arial" fill="#172B4D" text-anchor="middle">
+<g font-size="22" font-weight="bold">
+<text x="225" y="190">1. DATA SOURCE</text><text x="700" y="190">2. QUALITY &amp; DESIGN</text><text x="1175" y="190">3. ORACLE DATABASE</text>
+<text x="1175" y="510">4. STAGING &amp; LOADING</text><text x="700" y="510">5. BUSINESS LOGIC</text><text x="225" y="510">6. RULES &amp; AUDITING</text>
+<text x="225" y="775">7. INNOVATION</text><text x="1175" y="775">8. FINAL RESULTS</text>
+</g>
+<g font-size="18">
+<text x="225" y="230">DC Open Data CSV • September 2026</text><text x="225" y="262">89,078 rows • 31 columns</text>
+<text x="700" y="230">Quality checks and data card</text><text x="700" y="262">UNF → 3NF • ERD • dictionary</text>
+<text x="1175" y="230">Oracle 21c project PDB • KEVIN_ADMIN</text><text x="1175" y="262">PARK_DATA • PARK_IDX • PARK_TEMP</text>
+<text x="1175" y="550">Text staging • clean • convert • load 7 tables</text><text x="700" y="550">Procedures • functions • package • bulk cursor</text><text x="700" y="582">Window-function analytics</text>
+<text x="225" y="550">Weekday / holiday triggers • HOLIDAYS</text><text x="225" y="582">Autonomous audit log</text>
+<text x="225" y="815">Planned Power BI dashboard • live Oracle views</text>
+<text x="1175" y="815">Agency rankings • daily trends • ticket summaries</text>
+</g></g>
+<g stroke="#344563" stroke-width="5" fill="none" marker-end="url(#arrow)">
+<path d="M390 235 H535"/><path d="M865 235 H1010"/><path d="M1175 320 V470"/><path d="M1010 555 H865"/><path d="M535 555 H390"/><path d="M225 640 V735"/><path d="M390 797 H1010"/>
+</g>
+<text x="700" y="885" text-anchor="middle" font-family="Arial" font-size="15" fill="#5E6C84">Prepared project design diagram. Replace planned stages with verified implementation evidence before submission.</text>
+</svg>
