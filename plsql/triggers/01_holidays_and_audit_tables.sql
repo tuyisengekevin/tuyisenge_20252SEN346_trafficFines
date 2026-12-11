@@ -1,0 +1,38 @@
+-- Name: TUYISENGE Kevin | Student ID: 20252SEN346 | Group: I
+-- Project: Parking Violations Analytics and Fine Management System
+-- PDB: I_20252SEN346_KEVIN_PARK_DB
+-- Phase VI: policy holiday calendar and independent audit log.
+-- Run as KEVIN_ADMIN after Phase IV tables exist. Run once after checking USER_TABLES.
+CREATE TABLE HOLIDAYS (
+    HOLIDAY_DATE DATE NOT NULL,
+    HOLIDAY_NAME VARCHAR2(150) NOT NULL,
+    CREATED_AT TIMESTAMP WITH TIME ZONE DEFAULT SYSTIMESTAMP NOT NULL,
+    CONSTRAINT PK_HOLIDAYS PRIMARY KEY (HOLIDAY_DATE),
+    CONSTRAINT CK_HOLIDAY_MIDNIGHT CHECK (HOLIDAY_DATE = TRUNC(HOLIDAY_DATE))
+) TABLESPACE PARK_DATA;
+
+CREATE TABLE DML_AUDIT_LOG (
+    AUDIT_ID NUMBER GENERATED ALWAYS AS IDENTITY,
+    DB_USER VARCHAR2(128) NOT NULL,
+    EVENT_TIMESTAMP TIMESTAMP WITH TIME ZONE NOT NULL,
+    TABLE_NAME VARCHAR2(128) NOT NULL,
+    OPERATION VARCHAR2(10) NOT NULL,
+    RESULT VARCHAR2(10) NOT NULL,
+    MESSAGE VARCHAR2(1000),
+    CONSTRAINT PK_DML_AUDIT_LOG PRIMARY KEY (AUDIT_ID),
+    CONSTRAINT CK_DML_AUDIT_OPERATION CHECK (OPERATION IN ('INSERT','UPDATE','DELETE')),
+    CONSTRAINT CK_DML_AUDIT_RESULT CHECK (RESULT IN ('ALLOWED','DENIED'))
+) TABLESPACE PARK_DATA;
+
+CREATE INDEX IX_DML_AUDIT_DATE_USER
+    ON DML_AUDIT_LOG (EVENT_TIMESTAMP, DB_USER)
+    TABLESPACE PARK_IDX;
+
+COMMENT ON TABLE HOLIDAYS IS 'Public holiday calendar; maintain upcoming-month dates before the month begins.';
+COMMENT ON TABLE DML_AUDIT_LOG IS 'Autonomous audit record for allowed and denied protected-table DML attempts.';
+
+-- Add only officially verified holiday dates for the next calendar month.
+-- Example template (replace values with verified data; do not insert guessed dates):
+-- INSERT INTO HOLIDAYS (HOLIDAY_DATE, HOLIDAY_NAME)
+-- VALUES (DATE '2027-01-01', 'Verified public holiday');
+-- COMMIT;
