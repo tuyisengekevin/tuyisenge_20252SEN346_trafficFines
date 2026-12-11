@@ -1,11 +1,11 @@
 -- Name: TUYISENGE Kevin | Student ID: 20252SEN346 | Group: I
 -- Project: Parking Violations Analytics and Fine Management System
 -- PDB: I_20252SEN346_KEVIN_PARK_DB
--- Simple row triggers protect reference and penalty tables.
+-- Simple statement-level triggers protect reference and penalty tables.
+-- Statement timing logs even a DML statement that matches zero rows.
 -- PARKING_TICKET is protected by the compound trigger in 06.
 CREATE OR REPLACE TRIGGER TRG_AGENCY_DML_POLICY
 BEFORE INSERT OR UPDATE OR DELETE ON ISSUING_AGENCY
-FOR EACH ROW
 BEGIN
     IF INSERTING THEN PRC_ENFORCE_AND_AUDIT('ISSUING_AGENCY','INSERT');
     ELSIF UPDATING THEN PRC_ENFORCE_AND_AUDIT('ISSUING_AGENCY','UPDATE');
