@@ -12,7 +12,7 @@ The mandatory policy blocks INSERT, UPDATE and DELETE on Monday–Friday and on 
 
 ## 2. Simple and compound triggers
 
-Simple statement-level triggers protect reference and penalty tables and record even statements that match zero rows. A compound trigger protects PARKING_TICKET: its BEFORE STATEMENT section checks policy and records the attempt, its row section counts affected rows, and its AFTER STATEMENT section records the count in DBMS_APPLICATION_INFO. The compound form keeps statement-level enforcement/auditing and row-level tracking in one trigger.
+Simple statement-level triggers protect reference and penalty tables and record even statements that match zero rows. A compound trigger protects PARKING_TICKET: its BEFORE STATEMENT section checks policy and records the attempt, its row section counts affected rows, and its AFTER STATEMENT section records the count in DBMS_APPLICATION_INFO. The compound form keeps statement-level enforcement/auditing and row-level tracking in one trigger. The row-level section counts affected tickets, and the after-statement section publishes that count. A simple statement trigger cannot access a per-statement row counter shared with a row timing section without an additional package/global-state mechanism; the compound trigger keeps that state local to the triggering statement.
 
 ## 3. Audit logging of denied actions
 
