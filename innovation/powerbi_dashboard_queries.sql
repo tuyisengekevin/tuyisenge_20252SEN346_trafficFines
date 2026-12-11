@@ -1,0 +1,25 @@
+-- Name: TUYISENGE Kevin | Student ID: 20252SEN346 | Group: I
+-- Project: Parking Violations Analytics and Fine Management System
+-- PDB: I_20252SEN346_KEVIN_PARK_DB
+-- Purpose: Power BI read-only daily trend dataset. Run as KEVIN_ADMIN.
+-- This query does not alter data. It can be imported as a Power BI Oracle query.
+
+SELECT TRUNC(ISSUE_DATE) AS ISSUE_DAY,
+       COUNT(*) AS TICKET_COUNT,
+       SUM(FINE_AMOUNT) AS DAILY_FINE_TOTAL,
+       SUM(TOTAL_PAID) AS DAILY_SOURCE_REPORTED_PAID
+FROM PARKING_TICKET
+GROUP BY TRUNC(ISSUE_DATE)
+ORDER BY ISSUE_DAY;
+
+-- Agency summary view:
+SELECT AGENCY_CODE, AGENCY_NAME, TICKET_COUNT,
+       TOTAL_FINE_AMOUNT, TOTAL_REPORTED_PAID
+FROM V_AGENCY_TICKET_SUMMARY
+ORDER BY TICKET_COUNT DESC;
+
+-- Main ticket report view (avoid exposing TICKET_NUMBER in public visuals):
+SELECT ISSUE_DATE, AGENCY_NAME, AGENCY_SHORT, VIOLATION_TYPE_DESC,
+       VIOLATION_CODE, LOCATION_TEXT, FINE_AMOUNT, TOTAL_PAID,
+       DISPOSITION_TYPE
+FROM V_TICKET_REPORT;
