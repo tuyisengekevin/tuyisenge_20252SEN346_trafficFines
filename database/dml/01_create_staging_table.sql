@@ -1,3 +1,6 @@
+-- Name: TUYISENGE Kevin | Student ID: 20252SEN346 | Group: I
+-- Project: Parking Violations Analytics and Fine Management System
+-- PDB: I_20252SEN346_KEVIN_PARK_DB
 -- Phase IV: raw CSV staging table
 -- Connect as KEVIN_ADMIN to I_20252SEN346_KEVIN_PARK_DB.
 -- Import the original CSV into this table using SQL Developer's Import Data.
