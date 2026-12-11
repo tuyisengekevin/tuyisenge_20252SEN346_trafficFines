@@ -1,3 +1,6 @@
+-- Name: TUYISENGE Kevin | Student ID: 20252SEN346 | Group: I
+-- Project: Parking Violations Analytics and Fine Management System
+-- PDB: I_20252SEN346_KEVIN_PARK_DB
 -- ============================================================
 -- File: 02_test_referential_actions.sql
 -- Purpose: Demonstrate NO ACTION, ON DELETE SET NULL and CASCADE.
