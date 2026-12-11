@@ -1,0 +1,10 @@
+flowchart TD
+  A["DC Open Data CSV<br/>September 2026<br/>89,078 rows / 31 columns"] --> B["Quality checks<br/>missing values, duplicates,<br/>numeric/date validation"]
+  B --> C["Phase II design<br/>UNF → 3NF<br/>ERD + data dictionary"]
+  C --> D["Oracle 21c PDB<br/>KEVIN_ADMIN<br/>PARK_DATA / PARK_IDX / PARK_TEMP"]
+  D --> E["Phase IV staging<br/>PARKING_TICKET_STAGE<br/>text-only source fields"]
+  E --> F["Clean and convert<br/>reference tables → tickets<br/>→ penalty stages"]
+  F --> G["Phase V PL/SQL<br/>procedures, functions, package,<br/>bulk cursor, window analytics"]
+  G --> H["Phase VI controls<br/>weekday/holiday triggers,<br/>audit log, least privilege"]
+  H --> I["Phase VII Power BI<br/>live Oracle reporting views"]
+  I --> J["Final outputs<br/>agency rankings, daily trends,<br/>ticket and audit summaries"]
