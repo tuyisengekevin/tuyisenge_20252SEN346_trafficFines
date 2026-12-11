@@ -1,3 +1,6 @@
+-- Name: TUYISENGE Kevin | Student ID: 20252SEN346 | Group: I
+-- Project: Parking Violations Analytics and Fine Management System
+-- PDB: I_20252SEN346_KEVIN_PARK_DB
 -- Phase IV reporting views. Run as KEVIN_ADMIN in the project PDB.
 -- If a view already exists, review it before replacing it with CREATE OR REPLACE.
 
