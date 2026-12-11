@@ -14,6 +14,7 @@ Do not enter PASS until the test has been run and the actual output captured.
 | PRC_SET_TICKET_DISPOSITION | Updates one matching ticket; caller rolls back | Pending | screenshots/phase5/ |
 | PRC_SET_TICKET_LOCATION | Updates one matching ticket; invalid location rejected | Pending | screenshots/phase5/ |
 | PRC_ADD_PENALTY_STAGE | Valid stage inserts; duplicate/invalid stage rejected | Pending | screenshots/phase5/ |
+| PRC_VALIDATE_PAYMENT_INPUT | IN OUT amount rounded; negative and over-assessed inputs rejected; no source row changed | Pending | screenshots/phase5/ |
 | PRC_LIST_UNPAID_TICKETS_BULK | Cursor fetches in batches of 500 | Pending | screenshots/phase5/ |
 | PKG_TICKET_OPERATIONS | Spec/body compile; private helper hidden | Pending | screenshots/phase5/ |
 | Transaction rollback | Test DML leaves original rows unchanged | Pending | screenshots/phase5/ |
