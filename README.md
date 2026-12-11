@@ -2,85 +2,173 @@
 
 **Student:** TUYISENGE Kevin  
 **Student ID:** 20252SEN346  
+**Group:** I  
 **Course:** INSY 8311 — Database Development with PL/SQL  
-**Academic Year:** 2026–2027, Semester I
+**Instructor:** Eric Maniraguha  
+**Academic year:** 2026–2027, Semester I  
+**Oracle PDB:** `I_20252SEN346_KEVIN_PARK_DB`  
+**Schema owner:** `KEVIN_ADMIN`
 
-## Project overview
+## 1. Project overview
 
-This academic project organizes and analyzes public parking-violation records using Oracle Database and PL/SQL. It supports structured storage, validation, analytical queries and reporting. It is not an official government ticketing/adjudication service and does not process real payments.
+This academic project organizes and analyzes public parking-violation records using Oracle Database 21c and PL/SQL. It provides a normalized data model, data validation, analytical queries, database-side procedures/functions, policy triggers, audit logging and a planned interactive analytics dashboard.
 
-## Dataset
+**Scope limitation:** This is an academic analytics and fine-monitoring prototype. It is not an official government ticketing/adjudication service and does not process real payments. The source `TOTAL_PAID` field is a summary value, not a complete payment transaction ledger.
+
+## 2. Problem and objectives
+
+Public parking-violation datasets are wide and difficult to analyze consistently when ticket, agency, violation, disposition, location and penalty details are stored in one flat file.
+
+**Main objective:** design and implement a relational Oracle database that stores and analyzes the source parking-violation records and supports consistent reporting.
+
+**Specific objectives:**
+- assess the public dataset and document quality issues;
+- normalize the source into a 3NF model;
+- configure a dedicated Oracle PDB and tablespaces;
+- stage, validate and load the CSV into normalized tables;
+- implement PL/SQL operations, calculations and analytical queries;
+- enforce the required weekday/holiday DML policy and audit attempts;
+- connect an interactive dashboard to live Oracle views and demonstrate the system.
+
+## 3. Data source and attribution
 
 **Dataset:** District of Columbia — Parking Violations Issued in September 2026.
 
 - [DC Open Data dataset page](https://opendata.dc.gov/datasets/DCGIS::parking-violations-issued-in-september-2026)
 - [Data.gov catalogue](https://catalog.data.gov/dataset/parking-violations-issued-in-september-2026)
 - [Raw CSV](data/raw/parking_violations.csv)
-- **Verified size:** 89,078 records and 31 columns.
+- [Dataset card, licence and data-quality analysis](data/dataset_card.md)
+- **Observed dataset size:** 89,078 records and 31 columns.
 - **Period:** 1–30 September 2026.
-- **Licence:** CC BY 4.0.
-- [Dataset card](data/dataset_card.md)
+- **Licence:** Creative Commons Attribution 4.0 International (CC BY 4.0).
 
-The raw CSV is retained unchanged. It has no duplicate rows, duplicate ticket numbers or duplicate OBJECTID values. VEHICLE_TYPE is entirely empty; PLATE_STATE and disposition descriptions/dates have high missingness. Fine and total-paid values are source summary fields, not a full payment transaction history.
+The raw CSV must remain unchanged. The source has no duplicate rows, ticket numbers or OBJECTID values. VEHICLE_TYPE is entirely empty; PLATE_STATE and disposition descriptions/dates have high missingness. Preserve these limitations in analysis and do not invent missing values.
 
-## Phase 0 — Research and proposal
+## 4. Phase-by-phase work and current status
 
+### Phase 0 — Research and proposal
 - [Research log](docs/research/research_log.md)
 - [Project proposal PDF](docs/proposal/project_proposal.pdf)
-- [Project presentation PowerPoint](docs/presentation/project_presentation.pptx)
+- [Initial project presentation](docs/presentation/project_presentation.pptx)
 
-## Phase I — Business Process Modeling
-
-**Business process:** Parking Violation Data Processing, Fine Monitoring and Analytics Process.
-
+### Phase I — Business Process Modeling
 - [Business-process diagram (PDF)](docs/business%20process/business_process_diagram.pdf)
 - [Business-process explanation (PDF)](docs/business%20process/business_process_explanation.pdf)
 
-## Phase II — Data sourcing and normalization
+The process covers parking-violation data processing, fine monitoring and analytics. The BPMN includes enforcement, system validation and management/analytics responsibilities.
 
+### Phase II — Data sourcing, normalization and design
+- [Dataset card](data/dataset_card.md)
 - [Normalization UNF → 1NF → 2NF → 3NF](docs/design/normalization.md)
-- [Phase IV final ERD (SVG)](docs/design/erd_phase4.svg) and [editable source](docs/design/erd.dot)
-- [Data dictionary and 31-field mapping](docs/design/data_dictionary.md)
-- [Five-minute demonstration guide](docs/design/phase2_demo_guide.md)
+- [ERD image](docs/design/erd.png), [SVG](docs/design/erd_phase4.svg) and [editable Graphviz source](docs/design/erd.dot)
+- [Logical data dictionary and 31-field mapping](docs/design/data_dictionary.md)
+- [Oracle implementation data dictionary](docs/design/data_dictionary_phase4.md)
 
-The logical model contains seven tables: ISSUING_AGENCY, VIOLATION_TYPE, VIOLATION, DISPOSITION, LOCATION, PARKING_TICKET and TICKET_PENALTY. Oracle types, table creation, cleaning and data loading belong to Phase IV.
+The logical model contains seven tables: ISSUING_AGENCY, VIOLATION_TYPE, VIOLATION, DISPOSITION, LOCATION, PARKING_TICKET and TICKET_PENALTY.
 
-## Phase III — Oracle database configuration
-
-The project PDB, administrator, tablespaces, quotas and CDB ARCHIVELOG mode have been configured and verified. The [Phase III guide](docs/phase3/README.md) and [evidence summary](docs/evidence/phase3/README.md) document the setup.
-
-**Port exception:** The assignment-required PDB HTTPS port is 5546. Oracle returned ORA-44718 (XDB port conflict); the existing port 5547 was retained to avoid changing another container's configuration. This is a documented deviation, not a claim that 5546 was configured.
-
+### Phase III — Oracle database configuration
+The PDB, administrator, tablespaces, quotas and CDB ARCHIVELOG mode were configured and documented.
+- [Phase III guide and observed settings](docs/phase3/README.md)
 - [Phase III SQL scripts](database/setup/)
 - [Phase III screenshots](screenshots/phase3/)
 
-## Phase IV — Tables, data loading and validation
+**Documented exception:** the assignment-required EM Express HTTPS port 5546 caused ORA-44718 (XDB port conflict). Existing port 5547 was retained to avoid changing another container's configuration. The repository does not claim that 5546 was configured.
 
-The seven-table structure has been created in the project PDB using [the existing creation script](database/setup/07_create_tables.sql). **Do not rerun it** against the existing schema. Phase IV is in progress: the remaining assignment deliverables include the final ERD and full data dictionary, separate DDL/DML scripts, foreign-key delete-rule demonstrations, constraint tests, indexes, views, text staging, cleaning, loading and validation.
+### Phase IV — Tables, data loading and validation
+- [Phase IV checklist](docs/phase4/README.md)
+- [Staging/import guide](docs/phase4/staging_import_and_load_plan.md)
+- [Seven-table creation script](database/setup/07_create_tables.sql)
+- [Text-only staging table](database/dml/01_create_staging_table.sql)
+- [Normalized load script](database/dml/02_clean_and_load_normalized_tables.sql)
+- [Constraints and delete rules](database/ddl/01_constraints_and_delete_rules.sql)
+- [Indexes](database/ddl/02_phase4_indexes.sql)
+- [Reporting views](database/ddl/03_phase4_views.sql)
+- [Referential-action tests](database/tests/02_test_referential_actions.sql)
+- [Data validation queries](database/tests/03_phase4_data_validation.sql)
 
-- [Phase IV checklist and progress](docs/phase4/README.md)
-- `database/ddl/` — table/constraint/index/view scripts
-- `database/dml/` — staging, cleaning and loading scripts
-- `database/tests/` — constraint, cascade and validation tests
-- `queries/` — demonstration queries
-- `screenshots/phase4/` — authentic evidence from SQL Developer
+**Status: partially complete.** The table-creation script was previously run in the project PDB, according to the project work history. The CSV staging import, normalized load, constraint/delete-rule tests, index/view creation and validation evidence must be verified in Oracle. Do not rerun the table-creation script against the existing schema.
 
-## Innovation
+### Phase V — PL/SQL Development
+- [Design answers, object inventory and installation order](plsql/README.md)
+- [Procedures](plsql/procedures/)
+- [Functions](plsql/functions/)
+- [Package](plsql/packages/)
+- [Window-function analytics](plsql/analytics/)
+- [Phase V test script](tests/phase5_plsql_tests.sql)
+- [Test-results template](tests/phase5_test_results.md)
 
-**Planned tool:** Microsoft Power BI connected to Oracle Database. The dashboard must use live database data during demonstration; a static mock-up is not sufficient.
+The repository now contains four procedures, three functions, one package, an explicit cursor using BULK COLLECT, and four window-function analyses. **Status: scripts prepared; compilation and testing in the user's PDB are pending.**
 
-## Repository structure
+### Phase VI — Advanced Programming and Auditing
+- [HOLIDAYS and audit-log table script](plsql/triggers/01_holidays_and_audit_tables.sql)
+- [Date-policy function](plsql/triggers/02_fn_dml_restriction_reason.sql)
+- [Autonomous audit writer and policy procedure](plsql/triggers/03_prc_write_audit_log.sql)
+- [Simple triggers](plsql/triggers/05_simple_table_triggers.sql)
+- [Compound ticket trigger](plsql/triggers/06_compound_ticket_trigger.sql)
+- [Least-privilege role script](plsql/triggers/07_security_roles_and_grants.sql)
+- [Audit queries](queries/01_audit_log_queries.sql)
+- [Bind-variable security example](queries/02_bind_variable_security_demo.sql)
+- [Phase VI tests](tests/phase6_policy_tests.sql)
+- [Phase VI report draft](docs/phase6_report.md)
+- [Trace/TKPROF evidence folder](trace/)
 
-- `data/raw/` — original CSV
-- `database/setup/` — Oracle setup and Phase III verification scripts
-- `database/ddl/`, `database/dml/`, `database/tests/` — Phase IV implementation scripts
-- `queries/` — Phase IV demonstration queries
-- `docs/design/` — normalization, ERD, data dictionary and demonstration guide
-- `docs/research/` — research log
-- `docs/business process/` — Phase I diagram and explanation
-- `docs/proposal/` and `docs/presentation/` — Phase 0 proposal and presentation
-- `screenshots/phase3/` and `screenshots/phase4/` — phase evidence screenshots
+The implementation is designed to deny protected-table DML on weekdays and on dates stored in HOLIDAYS, while preserving allowed/denied audit records in an autonomous transaction. **Status: scripts prepared; compilation, live tests, two SQL Trace/TKPROF comparisons and screenshots are pending.** Add only verified public holidays to HOLIDAYS.
 
-## Scope and limitations
+### Phase VII — Documentation, Innovation and Presentation
+- [Phase VII checklist](docs/phase7/README.md)
+- [Innovation plan: live Power BI + Oracle dashboard](innovation/README.md)
+- [Editable data-pipeline source](docs/pipeline/data_pipeline.mmd)
+- [Pipeline export instructions](docs/pipeline/README.md)
+- [Final presentation outline (10 slides maximum)](docs/presentation/final_presentation_outline.md)
 
-The dataset represents Washington, DC, USA, not Rwanda. Fine/payment summary fields are used only as provided by the source. No simulated payments are presented as real transactions, and the project is not an official government service.
+**Status: documentation outline prepared.** The Power BI dashboard must still be connected to the user's PDB and demonstrated live. Export the pipeline as `docs/pipeline/data_pipeline.png`, create the final PPTX, add genuine screenshots and rehearse the live defence. The existing `project_presentation.pptx` is the earlier project presentation, not the final Phase VII deck.
+
+## 5. How to run the project
+
+**Important:** these scripts are not all safe to run blindly. Check the current PDB, object existence and the phase checklist before running any DDL. The seven-table creation script has already been run in the existing schema and must not be rerun there.
+
+1. As SYSDBA in CDB$ROOT, create/open the project PDB using the Phase III guide if setting up a fresh local installation.
+2. In the project PDB, configure the administrator and tablespaces using the Phase III scripts only when needed.
+3. Connect as KEVIN_ADMIN to `I_20252SEN346_KEVIN_PARK_DB`.
+4. If the seven tables do not already exist, run `database/setup/07_create_tables.sql` once.
+5. Create the staging table with `database/dml/01_create_staging_table.sql` once, then import the unchanged CSV using SQL Developer Import Data. Expected staging count is 89,078; reconcile any different count before loading.
+6. Review and run `database/dml/02_clean_and_load_normalized_tables.sql` only after confirming the source timestamp format and all staging validations.
+7. Run Phase IV constraints, referential-action tests, indexes, views and validation scripts in the order documented in `docs/phase4/README.md`.
+8. Compile Phase V functions, procedures and package in the order documented in `plsql/README.md`; run analytics and tests.
+9. Run Phase VI scripts in dependency order: tables → function → audit writer → enforcement procedure → simple triggers → compound trigger → approved role/grants. Insert only verified holiday dates.
+10. Run all test scripts, record expected versus actual results, and save screenshots showing the PDB name.
+11. Connect Power BI to the project PDB using a dedicated least-privilege reporting account; complete the final presentation and live demonstration.
+
+Never commit database passwords, wallet files, connection secrets or personal credentials. Use local credential storage and placeholders in documentation.
+
+## 6. Repository layout
+
+- `data/raw/` — original source CSV
+- `database/setup/` — PDB, user, tablespace and core table scripts
+- `database/ddl/` — constraints, indexes and views
+- `database/dml/` — staging and normalized loading
+- `database/tests/` — Phase IV database tests
+- `docs/research/`, `docs/proposal/`, `docs/business process/`, `docs/design/` — Phases 0–II
+- `docs/phase3/`, `docs/phase4/`, `docs/phase6_report.md`, `docs/phase7/` — phase guides/reports
+- `plsql/procedures/`, `plsql/functions/`, `plsql/packages/`, `plsql/analytics/`, `plsql/triggers/` — Phases V–VI
+- `queries/`, `tests/`, `trace/` — audit, test and performance evidence
+- `innovation/` — dashboard connection and run instructions
+- `docs/pipeline/`, `docs/presentation/` — Phase VII diagram and presentation
+- `screenshots/` — authentic evidence with the project PDB visible
+
+## 7. Challenges and future work
+
+Known challenges documented during implementation:
+- CSV staging import counts must be reconciled to the dataset card's 89,078 rows before normalized loading.
+- Oracle rejected requested EM Express port 5546 with ORA-44718, so 5547 was retained and the deviation documented.
+- Source missingness is high for vehicle type, plate state and disposition details; the project preserves missing values rather than inventing them.
+- TOTAL_PAID is a source summary, not a payment transaction ledger.
+
+Future work may include automated dataset refresh, a verified maintained holiday calendar, a dedicated dashboard reporting user, additional geospatial analysis and a true payment-history data source if one becomes available.
+
+## 8. References
+
+1. District Department of Transportation. (2026). *Parking Violations Issued in September 2026* [Dataset]. Data.gov. https://catalog.data.gov/dataset/parking-violations-issued-in-september-2026
+2. DC Open Data. (2026). *Parking Violations — September 2026* [CSV]. https://opendata.dc.gov/datasets/DCGIS::parking-violations-issued-in-september-2026
+3. Oracle. (2026). *Oracle Database 21c documentation*. https://docs.oracle.com/en/database/oracle/oracle-database/21/
+4. Creative Commons. (2013). *Attribution 4.0 International (CC BY 4.0)*. https://creativecommons.org/licenses/by/4.0/
