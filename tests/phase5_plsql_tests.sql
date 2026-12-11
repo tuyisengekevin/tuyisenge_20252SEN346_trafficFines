@@ -75,6 +75,8 @@ BEGIN
     END IF;
 
     DBMS_OUTPUT.PUT_LINE('Package balance: ' || PKG_TICKET_OPERATIONS.GET_BALANCE(V_TICKET));
+    PKG_TICKET_OPERATIONS.SET_DISPOSITION(V_TICKET, V_DISPOSITION, V_ROWS);
+    DBMS_OUTPUT.PUT_LINE('Package disposition rows updated: ' || V_ROWS);
 
     -- Invalid ticket lookup must raise the documented application error.
     BEGIN
