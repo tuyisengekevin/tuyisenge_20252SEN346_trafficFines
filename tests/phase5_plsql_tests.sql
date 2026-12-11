@@ -48,6 +48,32 @@ BEGIN
     END IF;
 
     DBMS_OUTPUT.PUT_LINE('Package balance: ' || PKG_TICKET_OPERATIONS.GET_BALANCE(V_TICKET));
+
+    -- Invalid ticket lookup must raise the documented application error.
+    BEGIN
+        DBMS_OUTPUT.PUT_LINE('Invalid ticket test: ' || FN_TICKET_BALANCE(-999999999));
+        RAISE_APPLICATION_ERROR(-20901, 'FAIL: invalid ticket was accepted.');
+    EXCEPTION
+        WHEN OTHERS THEN
+            IF SQLCODE = -20051 THEN
+                DBMS_OUTPUT.PUT_LINE('PASS: invalid ticket was rejected.');
+            ELSE
+                RAISE;
+            END IF;
+    END;
+
+    -- Negative penalty amount must be rejected before INSERT.
+    BEGIN
+        PRC_ADD_PENALTY_STAGE(V_TICKET, 5, -1, V_ROWS);
+        RAISE_APPLICATION_ERROR(-20902, 'FAIL: negative penalty was accepted.');
+    EXCEPTION
+        WHEN OTHERS THEN
+            IF SQLCODE = -20067 THEN
+                DBMS_OUTPUT.PUT_LINE('PASS: negative penalty was rejected.');
+            ELSE
+                RAISE;
+            END IF;
+    END;
 END;
 /
 ROLLBACK TO PHASE5_TEST_START;
