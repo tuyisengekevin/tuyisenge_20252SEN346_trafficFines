@@ -1,0 +1,31 @@
+-- Name: TUYISENGE Kevin | Student ID: 20252SEN346 | Group: I
+-- Project: Parking Violations Analytics and Fine Management System
+-- PDB: I_20252SEN346_KEVIN_PARK_DB
+-- Autonomous transaction preserves DENIED evidence after caller rollback/error.
+CREATE OR REPLACE PROCEDURE PRC_WRITE_AUDIT_LOG (
+    P_TABLE_NAME IN VARCHAR2,
+    P_OPERATION IN VARCHAR2,
+    P_RESULT IN VARCHAR2,
+    P_MESSAGE IN VARCHAR2
+)
+AUTHID DEFINER
+IS
+    PRAGMA AUTONOMOUS_TRANSACTION;
+BEGIN
+    INSERT INTO DML_AUDIT_LOG (
+        DB_USER, EVENT_TIMESTAMP, TABLE_NAME, OPERATION, RESULT, MESSAGE
+    ) VALUES (
+        SYS_CONTEXT('USERENV','SESSION_USER'),
+        SYSTIMESTAMP,
+        UPPER(P_TABLE_NAME),
+        UPPER(P_OPERATION),
+        UPPER(P_RESULT),
+        SUBSTR(P_MESSAGE, 1, 1000)
+    );
+    COMMIT;
+EXCEPTION
+    WHEN OTHERS THEN
+        ROLLBACK;
+        RAISE_APPLICATION_ERROR(-20103, 'Audit log write failed: ' || SQLERRM);
+END;
+/
