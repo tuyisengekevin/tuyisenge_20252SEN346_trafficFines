@@ -4,6 +4,7 @@
 
 | Required test | Expected result | Actual result | Evidence |
 |---|---|---|---|
+| INSERT/UPDATE/DELETE weekday trigger script | Run tests/phase6_weekday_trigger_tests.sql; all three should be denied on a weekday | Pending | screenshots/phase6/ |
 | INSERT on weekday | Denied with clear message | Pending | screenshots/phase6/ |
 | UPDATE on weekday | Denied with clear message | Pending | screenshots/phase6/ |
 | DELETE on weekday | Denied with clear message | Pending | screenshots/phase6/ |
