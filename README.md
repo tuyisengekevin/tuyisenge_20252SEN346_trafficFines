@@ -117,7 +117,7 @@ The implementation is designed to deny protected-table DML on weekdays and on da
 ### Phase VII — Documentation, Innovation and Presentation
 - [Phase VII checklist](docs/phase7/README.md)
 - [Innovation plan: live Power BI + Oracle dashboard](innovation/README.md)
-- [Editable data-pipeline source](docs/pipeline/data_pipeline.mmd)
+- [Data-pipeline diagram (SVG)](docs/pipeline/data_pipeline.svg) and [editable Mermaid source](docs/pipeline/data_pipeline.mmd)
 - [Pipeline export instructions](docs/pipeline/README.md)
 - [Final presentation outline (10 slides maximum)](docs/presentation/final_presentation_outline.md)
 
