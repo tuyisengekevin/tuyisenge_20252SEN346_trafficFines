@@ -24,12 +24,26 @@ BEGIN
     DBMS_OUTPUT.PUT_LINE('Balance: ' || FN_TICKET_BALANCE(V_TICKET));
     DBMS_OUTPUT.PUT_LINE('Fully paid flag: ' || FN_IS_TICKET_FULLY_PAID(V_TICKET));
     DBMS_OUTPUT.PUT_LINE('Agency count: ' || FN_AGENCY_TICKET_COUNT(V_AGENCY_CODE));
+    DBMS_OUTPUT.PUT_LINE('Unknown agency count (expected 0): ' || FN_AGENCY_TICKET_COUNT(-99999));
 
     PRC_SET_TICKET_DISPOSITION(V_TICKET, V_DISPOSITION, V_ROWS);
     DBMS_OUTPUT.PUT_LINE('Disposition rows updated: ' || V_ROWS);
 
     PRC_SET_TICKET_LOCATION(V_TICKET, V_LOCATION, V_ROWS);
     DBMS_OUTPUT.PUT_LINE('Location rows updated: ' || V_ROWS);
+
+    -- Invalid location foreign key must be rejected with a clear message.
+    BEGIN
+        PRC_SET_TICKET_LOCATION(V_TICKET, -999999, V_ROWS);
+        RAISE_APPLICATION_ERROR(-20903, 'FAIL: invalid location was accepted.');
+    EXCEPTION
+        WHEN OTHERS THEN
+            IF SQLCODE = -20065 THEN
+                DBMS_OUTPUT.PUT_LINE('PASS: invalid location was rejected.');
+            ELSE
+                RAISE;
+            END IF;
+    END;
 
     SELECT MIN(S.PENALTY_STAGE)
       INTO V_STAGE
@@ -43,6 +57,19 @@ BEGIN
     IF V_STAGE IS NOT NULL THEN
         PRC_ADD_PENALTY_STAGE(V_TICKET, V_STAGE, 0, V_ROWS);
         DBMS_OUTPUT.PUT_LINE('Penalty stage inserted: ' || V_ROWS);
+
+        -- Duplicate ticket/stage combination must be rejected.
+        BEGIN
+            PRC_ADD_PENALTY_STAGE(V_TICKET, V_STAGE, 0, V_ROWS);
+            RAISE_APPLICATION_ERROR(-20904, 'FAIL: duplicate penalty stage was accepted.');
+        EXCEPTION
+            WHEN OTHERS THEN
+                IF SQLCODE = -20068 THEN
+                    DBMS_OUTPUT.PUT_LINE('PASS: duplicate penalty stage was rejected.');
+                ELSE
+                    RAISE;
+                END IF;
+        END;
     ELSE
         DBMS_OUTPUT.PUT_LINE('No unused penalty stage on selected ticket; insert test skipped.');
     END IF;
@@ -82,6 +109,14 @@ PROMPT Run bulk cursor separately:
 EXEC PRC_LIST_UNPAID_TICKETS_BULK;
 
 PROMPT Compile status:
+SELECT OBJECT_NAME, OBJECT_TYPE, STATUS
+FROM USER_OBJECTS
+WHERE OBJECT_NAME IN ('FN_TICKET_BALANCE','FN_IS_TICKET_FULLY_PAID',
+ 'FN_AGENCY_TICKET_COUNT','PRC_SET_TICKET_DISPOSITION',
+ 'PRC_SET_TICKET_LOCATION','PRC_ADD_PENALTY_STAGE',
+ 'PRC_LIST_UNPAID_TICKETS_BULK','PKG_TICKET_OPERATIONS')
+ORDER BY OBJECT_TYPE, OBJECT_NAME;
+
 SELECT NAME, TYPE, LINE, POSITION, TEXT
 FROM USER_ERRORS
 WHERE NAME IN ('FN_TICKET_BALANCE','FN_IS_TICKET_FULLY_PAID',
