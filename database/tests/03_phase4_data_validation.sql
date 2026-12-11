@@ -1,3 +1,6 @@
+-- Name: TUYISENGE Kevin | Student ID: 20252SEN346 | Group: I
+-- Project: Parking Violations Analytics and Fine Management System
+-- PDB: I_20252SEN346_KEVIN_PARK_DB
 -- Phase IV validation queries. Run after staging import and final data load.
 -- These are evidence queries: record the actual output/screenshots.
 -- Expected staging row count from the dataset card: 89,078.
