@@ -1,3 +1,4 @@
+-- Name: TUYISENGE Kevin | Student ID: 20252SEN346 | Group: I
 -- ============================================================
 -- File: 01_constraints_and_delete_rules.sql
 -- Project: Parking Violations Analytics and Fine Management System
