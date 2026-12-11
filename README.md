@@ -11,7 +11,7 @@
 
 ## 1. Project overview
 
-This academic project organizes and analyzes public parking-violation records using Oracle Database 21c and PL/SQL. It provides a normalized data model, data validation, analytical queries, database-side procedures/functions, policy triggers, audit logging and a planned interactive analytics dashboard.
+This academic project organizes and analyzes public parking-violation records using Oracle Database 21c and PL/SQL. It provides a normalized data model, data validation, analytical queries, database-side procedures/functions, policy triggers, audit logging and a Power BI interactive analytics dashboard (live connection still to be demonstrated).
 
 **Scope limitation:** This is an academic analytics and fine-monitoring prototype. It is not an official government ticketing/adjudication service and does not process real payments. The source `TOTAL_PAID` field is a summary value, not a complete payment transaction ledger.
 
@@ -95,9 +95,10 @@ The PDB, administrator, tablespaces, quotas and CDB ARCHIVELOG mode were configu
 - [Package](plsql/packages/)
 - [Window-function analytics](plsql/analytics/)
 - [Phase V test script](tests/phase5_plsql_tests.sql)
+- [IN OUT parameter validation test](tests/phase5_payment_input_tests.sql)
 - [Test-results template](tests/phase5_test_results.md)
 
-The repository now contains four procedures, three functions, one package, an explicit cursor using BULK COLLECT, and four window-function analyses. **Status: scripts prepared; compilation and testing in the user's PDB are pending.**
+The repository now contains five procedures (including IN, OUT and IN OUT parameter modes), three functions, one package, an explicit cursor using BULK COLLECT, and four window-function analyses. **Status: scripts prepared; compilation and testing in the user's PDB are pending.**
 
 ### Phase VI — Advanced Programming and Auditing
 - [HOLIDAYS and audit-log table script](plsql/triggers/01_holidays_and_audit_tables.sql)
@@ -116,7 +117,8 @@ The implementation is designed to deny protected-table DML on weekdays and on da
 
 ### Phase VII — Documentation, Innovation and Presentation
 - [Phase VII checklist](docs/phase7/README.md)
-- [Innovation plan: live Power BI + Oracle dashboard](innovation/README.md)
+- [Power BI live dashboard build guide](innovation/README.md)
+- [Power BI Oracle reporting queries](innovation/powerbi_dashboard_queries.sql)
 - [Data-pipeline diagram (SVG)](docs/pipeline/data_pipeline.svg) and [editable Mermaid source](docs/pipeline/data_pipeline.mmd)
 - [Pipeline export instructions](docs/pipeline/README.md)
 - [Final presentation outline (10 slides maximum)](docs/presentation/final_presentation_outline.md)
@@ -137,7 +139,7 @@ The implementation is designed to deny protected-table DML on weekdays and on da
 8. Compile Phase V functions, procedures and package in the order documented in `plsql/README.md`; run analytics and tests.
 9. Run Phase VI scripts in dependency order: tables → function → audit writer → enforcement procedure → simple triggers → compound trigger → approved role/grants. Insert only verified holiday dates.
 10. Run all test scripts, record expected versus actual results, and save screenshots showing the PDB name.
-11. Connect Power BI to the project PDB using a dedicated least-privilege reporting account; complete the final presentation and live demonstration.
+11. Connect Power BI to the project PDB using a dedicated least-privilege reporting account; create the actual PBIX report, complete the final presentation and live demonstration.
 
 Never commit database passwords, wallet files, connection secrets or personal credentials. Use local credential storage and placeholders in documentation.
 
