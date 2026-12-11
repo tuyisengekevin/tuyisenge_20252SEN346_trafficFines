@@ -2,6 +2,7 @@
 -- File: 07_create_tables.sql
 -- Project: Parking Violations Analytics and Fine Management System
 -- Student: TUYISENGE Kevin (20252SEN346)
+-- Group: I
 -- Database: I_20252SEN346_KEVIN_PARK_DB
 -- Schema owner: KEVIN_ADMIN
 -- Purpose: Create the seven normalized project tables (3NF).
