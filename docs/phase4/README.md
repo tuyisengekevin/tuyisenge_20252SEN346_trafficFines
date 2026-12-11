@@ -37,7 +37,8 @@ Phase IV requires:
 - [x] Text-only staging table script prepared: [01_create_staging_table.sql](../../database/dml/01_create_staging_table.sql); the CSV import is not yet done.
 - [x] Staging/import and parent-first load workflow documented: [staging_import_and_load_plan.md](staging_import_and_load_plan.md).
 - [x] Data validation/reconciliation queries prepared: [03_phase4_data_validation.sql](../../database/tests/03_phase4_data_validation.sql) (not yet executed).
-- [ ] Cleaning/conversion and parent-first load SQL; constraint rejection tests; query-plan comparison; authentic Oracle output screenshots.
+- [x] Cleaning/conversion and parent-first load script prepared: [02_clean_and_load_normalized_tables.sql](../../database/dml/02_clean_and_load_normalized_tables.sql). It includes a staging-count safety check and must be reviewed against the actual timestamp format before execution.
+- [ ] Execute the normalized load, constraint rejection tests, query-plan comparison and capture authentic Oracle output screenshots.
 
 ## Important: do not recreate existing tables
 
