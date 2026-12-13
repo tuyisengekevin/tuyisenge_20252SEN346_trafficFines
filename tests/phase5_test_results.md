@@ -23,7 +23,7 @@ Oracle displayed 10 object rows: three functions, five procedures, and the packa
 | Test | Actual observed result | Status |
 |---|---|---|
 | `FN_TICKET_BALANCE` | Balance: 30 | PASS |
-| `FN_IS_TICKET_FULLY_PAID` | Fully paid flag: N | PASS |
+| `FN_IS_TICKET_FULLY_PAID` | Sample ticket returned N; a separate fully paid ticket returned Y and an unpaid ticket returned N | PASS |
 | `FN_AGENCY_TICKET_COUNT` | Agency count: 48; unknown agency count: 0 | PASS |
 | `PRC_SET_TICKET_DISPOSITION` | One row updated | PASS |
 | `PRC_SET_TICKET_LOCATION` | One row updated | PASS |
@@ -32,14 +32,14 @@ Oracle displayed 10 object rows: three functions, five procedures, and the packa
 | Invalid location | Printed `PASS: invalid location was rejected.` | PASS |
 | Invalid ticket | Printed `PASS: invalid ticket was rejected.` | PASS |
 | Negative penalty amount | Printed `PASS: negative penalty was rejected.` | PASS |
-| Duplicate penalty stage | Previously observed expected `ORA-20068` rejection | PASS |
+| Duplicate penalty stage | Printed `PASS: duplicate penalty stage was rejected.`; expected `ORA-20068` | PASS |
 | Invalid penalty stage (stage 6) | Printed `PASS: invalid penalty stage rejected.` | PASS |
 | Nonexistent ticket for penalty | Printed `PASS: nonexistent ticket rejected.` | PASS |
 | Package balance | Returned 30 | PASS |
 | Package disposition | One row updated | PASS |
 | Main test transaction | `ROLLBACK TO PHASE5_TEST_START` completed; SQL Developer reported rollback complete | PASS |
 
-The main test block reported “No unused penalty stage on selected ticket; insert test skipped.” This was expected after checking the dataset: each of the 89,078 tickets has exactly five penalty rows (one each for stages 1–5). No artificial penalty row was inserted into the production-like project dataset.
+The expanded main test block completed successfully and reported “No unused penalty stage on selected ticket; insert test skipped.” This was expected after checking the dataset: each of the 89,078 tickets has exactly five penalty rows (one each for stages 1–5). No artificial penalty row was inserted into the production-like project dataset.
 
 ## Payment-input validation tests
 
@@ -67,17 +67,18 @@ The observed results included 29 agencies, 89,078 tickets in the violation group
 
 ## Evidence status checked on 13 December 2026
 
-The GitHub folder `screenshots/phase5/` was checked after the latest upload. These seven PNG files are present:
+The GitHub folder `screenshots/phase5/` was checked after the latest upload. These eight PNG files are present:
 
 - `phase5_object_status.png`
 - `phase5_function_procedure_tests.png`
 - `phase5_exception_tests.png`
 - `phase5_payment_validation.png`
 - `phase5_bulk_cursor_execution.png`
+- `phase5_complete_test_suite.png`
 - `phase5_analytics_rankings.png`
 - `phase5_analytics_advanced.png`
 
-The folder also contains `README.md`. This verifies that the files exist in the repository; it does not independently verify every detail visible inside each image. The analytics evidence is split across the rankings screenshot (agency and violation-code rankings) and advanced screenshot (running total, agency-average comparison and previous-ticket comparison).
+The folder also contains `README.md`. The newly saved `phase5_complete_test_suite.png` records the expanded run: both Y/N fully-paid states, exception cases, package guard cases, rollback, bulk cursor count and compilation status. This verifies that the file exists in the repository; it does not independently verify every detail visible inside each image. The analytics evidence is split across the rankings screenshot (agency and violation-code rankings) and advanced screenshot (running total, agency-average comparison and previous-ticket comparison).
 
 ## Final Phase V review checklist
 
@@ -90,7 +91,7 @@ The folder also contains `README.md`. This verifies that the files exist in the 
 | 3–5 window-function analyses | Five queries executed: DENSE_RANK, RANK, SUM OVER, AVG OVER and LAG. |
 | Exception handling | Expected invalid-input cases were tested and documented; all objects compile with no USER_ERRORS. |
 | Transactions | SAVEPOINT and ROLLBACK were used in the main test block; test DML was rolled back. |
-| Testing and evidence | Test results are recorded; seven screenshot files are present in the repository folder. |
+| Testing and evidence | Expanded test results are recorded; eight screenshot files are present in the repository folder, including `phase5_complete_test_suite.png`. |
 | Design questions and code conventions | Answers are in `plsql/README.md`. |
 | Script headers | Confirm all individual scripts include name, student ID, group and project name before final submission. |
 
