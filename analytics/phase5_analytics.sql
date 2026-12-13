@@ -1,12 +1,15 @@
--- ============================================================
+-- Name: TUYISENGE Kevin | Student ID: 20252SEN346 | Group: I
+-- Project: Parking Violations Analytics and Fine Management System
+-- PDB: I_20252SEN346_KEVIN_PARK_DB
 -- Phase V: Analytical SQL Queries
--- Project: Public Traffic Fines Management System
--- Purpose: Demonstrate SQL analytical/window functions for
---          agency, violation, and fine analysis.
+-- Purpose: Answer business questions about agency workload, violation
+-- frequency, cumulative fines, agency fine averages, and changes between
+-- consecutive tickets. These queries are read-only.
 -- Dataset: September 2026 parking violations
 -- ============================================================
 
--- 1. Agency ticket ranking - DENSE_RANK()
+-- 1. Business question: Which issuing agencies handle the largest ticket volumes?
+-- DENSE_RANK() ranks agencies by volume. This helps identify workload concentration.
 -- Counts tickets for each issuing agency and ranks agencies
 -- from the highest ticket volume to the lowest. Tied counts
 -- receive the same rank, with no gaps in subsequent ranks.
@@ -25,7 +28,8 @@ ORDER BY
     AGENCY_RANK;
 
 
--- 2. Violation-code ranking - RANK()
+-- 2. Business question: Which violation descriptions occur most frequently?
+-- RANK() ranks violation groups by frequency. This helps identify common violations.
 -- Counts tickets by violation type/code and ranks the groups
 -- from most frequent to least frequent. Ties cause RANK()
 -- to leave a gap in the following rank numbers.
@@ -46,7 +50,8 @@ ORDER BY VIOLATION_RANK
 FETCH FIRST 20 ROWS ONLY;
 
 
--- 3. Running fine totals - SUM() OVER()
+-- 3. Business question: How does the cumulative recorded fine amount grow for each agency?
+-- SUM() OVER() creates a running total, useful for tracking fine volume over ticket order.
 -- Calculates a cumulative fine total for each agency in
 -- issue-date and ticket-number order. The total restarts
 -- for each agency.
@@ -70,7 +75,8 @@ ORDER BY
 FETCH FIRST 20 ROWS ONLY;
 
 
--- 4. Agency average fines - AVG() OVER()
+-- 4. Business question: Is an individual ticket's fine above or below its agency's average?
+-- AVG() OVER() provides an agency benchmark for comparing ticket fine amounts.
 -- Calculates each agency's average ticket fine and shows
 -- how far each individual ticket's fine is above or below
 -- that agency average.
@@ -96,7 +102,8 @@ ORDER BY A.AGENCY_NAME, T.TICKET_NUMBER
 FETCH FIRST 20 ROWS ONLY;
 
 
--- 5. Previous ticket fine comparison - LAG()
+-- 5. Business question: How does each ticket's fine compare with the previous ticket for that agency?
+-- LAG() retrieves the previous fine and exposes the difference between consecutive tickets.
 -- Retrieves the previous ticket's fine for the same agency
 -- and calculates the difference between the current and
 -- previous ticket fines. The first ticket per agency has
