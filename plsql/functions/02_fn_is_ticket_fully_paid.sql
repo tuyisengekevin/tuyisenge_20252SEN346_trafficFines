@@ -9,12 +9,16 @@ IS
     V_BALANCE NUMBER(12,2);
 BEGIN
     V_BALANCE := FN_TICKET_BALANCE(P_TICKET_NUMBER);
-    RETURN CASE WHEN V_BALANCE <= 0 THEN 'Y' ELSE 'N' END;
+
+    RETURN CASE
+        WHEN V_BALANCE <= 0 THEN 'Y'
+        ELSE 'N'
+    END;
+
 EXCEPTION
     WHEN OTHERS THEN
-        -- Preserve application errors raised by FN_TICKET_BALANCE.
-        -- Wrap only unexpected, non-application errors with this function's error.
-        IF SQLCODE BETWEEN -20999 AND -20000 THEN
+        -- Preserve the specific errors raised by FN_TICKET_BALANCE.
+        IF SQLCODE = -20051 OR SQLCODE = -20052 THEN
             RAISE;
         ELSE
             RAISE_APPLICATION_ERROR(
