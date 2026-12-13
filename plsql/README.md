@@ -36,7 +36,7 @@
 2. Run procedures in numeric order (01 through 05).
 3. Run `packages/01_pkg_ticket_operations.sql`.
 4. Run analytics SQL files individually (read-only).
-5. Review `../tests/phase5_test_results.md` before testing. The main test block has been executed and rolled back; the payment-input validation tests have also been exercised. Run any outstanding tests individually and capture genuine SQL Developer output. The bulk cursor prints only a limited sample in the repository version; execute it separately.
+5. Review `../tests/phase5_test_results.md` before testing. The main test block has been executed and rolled back; the payment-input validation tests and bulk cursor have also been executed separately. The bulk cursor processed 55,596 unpaid/part-paid tickets while displaying no more than 20 detail rows. Capture genuine SQL Developer output for the remaining evidence gaps.
 6. Keep `../tests/phase5_test_results.md` synchronized with observed Oracle output and screenshot filenames. Do not mark a test PASS merely because its object compiles.
 
 Do not rerun DDL that already exists without checking the object first. Do not save test output as PASS until it has been observed in Oracle.
