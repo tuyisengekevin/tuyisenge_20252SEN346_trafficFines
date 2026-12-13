@@ -27,6 +27,8 @@ Oracle displayed 10 object rows: three functions, five procedures, and the packa
 | `FN_AGENCY_TICKET_COUNT` | Agency count: 48; unknown agency count: 0 | PASS |
 | `PRC_SET_TICKET_DISPOSITION` | One row updated | PASS |
 | `PRC_SET_TICKET_LOCATION` | One row updated | PASS |
+| `PRC_SET_TICKET_DISPOSITION` missing-ticket case | Printed `PASS: nonexistent ticket was rejected.`; expected `ORA-20061` | PASS |
+| `PRC_SET_TICKET_LOCATION` missing-ticket case | Printed `PASS: nonexistent ticket was rejected.`; expected `ORA-20064` | PASS |
 | Invalid location | Printed `PASS: invalid location was rejected.` | PASS |
 | Invalid ticket | Printed `PASS: invalid ticket was rejected.` | PASS |
 | Negative penalty amount | Printed `PASS: negative penalty was rejected.` | PASS |
@@ -68,7 +70,7 @@ The observed results included 29 agencies, 89,078 tickets in the violation group
 | Item | Status | Next action |
 |---|---|---|
 | `PRC_LIST_UNPAID_TICKETS_BULK` runtime | Processed 55,596 unpaid/part-paid tickets; displayed 20 details (maximum 20); completed successfully | PASS |
-| Screenshot evidence | User reports capturing the bulk cursor SQL Developer screenshot; repository presence has not been independently verified | Confirm the screenshot is committed under `screenshots/phase5/` and capture remaining required screenshots |
+| Screenshot evidence | Bulk cursor screenshot is present in `screenshots/phase5/`; two new missing-ticket tests have been run, but their screenshots have not been reported | Capture remaining required screenshots, including the new exception tests |
 | Successful two-decimal rounding output | `1.239` → `1.24` confirmed in SQL Developer output | PASS |
 | Payment validation missing-ticket case | Expected `ORA-20083` rejection confirmed in SQL Developer output | PASS |
 | Final submission review | Pending | Check Phase V assignment rubric and ensure each required item has evidence |
