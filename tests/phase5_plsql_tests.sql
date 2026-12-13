@@ -83,6 +83,20 @@ BEGIN
             END IF;
     END;
 
+    -- A disposition code that fits NUMBER(5,0) but is absent from DISPOSITION
+    -- must be translated from the foreign-key error to ORA-20074.
+    BEGIN
+        PRC_SET_TICKET_DISPOSITION(V_TICKET, 99999, V_ROWS);
+        RAISE_APPLICATION_ERROR(-20914, 'FAIL: nonexistent disposition code was accepted.');
+    EXCEPTION
+        WHEN OTHERS THEN
+            IF SQLCODE = -20074 THEN
+                DBMS_OUTPUT.PUT_LINE('PASS: invalid disposition code was rejected (ORA-20074).');
+            ELSE
+                RAISE;
+            END IF;
+    END;
+
     -- A nonexistent ticket must be rejected by the location procedure.
     BEGIN
         PRC_SET_TICKET_LOCATION(-999999999, 1, V_ROWS);
