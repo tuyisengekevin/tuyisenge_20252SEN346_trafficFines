@@ -4,7 +4,7 @@
 **Project:** Parking Violations Analytics and Fine Management System  
 **PDB:** I_20252SEN346_KEVIN_PARK_DB | **Schema:** KEVIN_ADMIN
 
-> These scripts are written against the seven Phase IV tables. They have not been executed in the user's Oracle PDB. Compile and test them there before claiming successful results.
+> These scripts target the Phase IV Oracle schema. They have been compiled in the user's project PDB. The current verified status and remaining evidence tasks are recorded below and in [the Phase V test-results log](../tests/phase5_test_results.md).
 
 ## Design answers
 
@@ -13,8 +13,8 @@
 3. **Changeable values.** Penalty stage limits are constrained by the table's check constraint; cursor batch size is a named constant; no agency codes or ticket IDs are hard-coded. Holiday dates belong in the HOLIDAYS table in Phase VI.
 4. **Errors.** Each subprogram handles expected no-row, duplicate-key, FK/check and unexpected errors with understandable application messages. Original Oracle error text is retained where useful for diagnosis.
 5. **Transactions.** Procedures do not COMMIT. The calling script/application owns COMMIT or ROLLBACK so related operations can succeed or fail as one unit. The tests use SAVEPOINT and ROLLBACK to prove that demonstration DML does not remain.
-6. **Window functions.** The analytics queries rank agencies by ticket volume, calculate running daily totals, compare daily totals with the previous day using LAG, and compare with the next day using LEAD. Results help identify high-volume agencies and daily changes; they do not prove payment behaviour beyond source TOTAL_PAID.
-7. **Compilation proof.** Run the scripts in order, then query USER_ERRORS and USER_OBJECTS. Capture screenshots showing the project PDB and valid object status.
+6. **Window functions.** The five executed analytics queries use DENSE_RANK to rank agencies by ticket volume, RANK to rank violation descriptions, SUM OVER to calculate running fine totals by agency, AVG OVER to compare ticket fines with each agency's average, and LAG to compare a ticket fine with the previous ticket's fine. Results support volume and fine analysis; they do not prove payment behaviour beyond source TOTAL_PAID.
+7. **Compilation proof.** In the user's project PDB, USER_OBJECTS returned VALID for all three functions, five standalone procedures, and the package specification and body (10 rows total). USER_ERRORS returned no rows. Capture screenshots showing the project PDB and these results for submission evidence.
 8. **Naming convention.** Procedures use `PRC_`, functions `FN_`, package `PKG_`, parameters `P_`, local variables `V_`, cursors `C_`, and exceptions `E_`. Consistent prefixes improve readability and troubleshooting.
 
 ## Object inventory
@@ -24,7 +24,7 @@
 - Package: `PKG_TICKET_OPERATIONS` (public ticket balance/disposition operations; private existence-check helper).
 - Explicit cursor: `PRC_LIST_UNPAID_TICKETS_BULK`, using FETCH BULK COLLECT in batches of 500.
 - Parameter modes: IN and OUT are used by the ticket-management procedures; IN OUT is demonstrated by `PRC_VALIDATE_PAYMENT_INPUT`.
-- Window analytics: four business queries in `analytics/`.
+- Window analytics: five executed business queries in the repository-root `analytics/phase5_analytics.sql` file.
 
 ### Important interpretation of the IN OUT procedure
 
@@ -36,11 +36,25 @@
 2. Run procedures in numeric order (01 through 05).
 3. Run `packages/01_pkg_ticket_operations.sql`.
 4. Run analytics SQL files individually (read-only).
-5. Run `../tests/phase5_plsql_tests.sql` and `../tests/phase5_payment_input_tests.sql`.
-6. Record actual outcomes in `../tests/phase5_test_results.md`.
+5. Review `../tests/phase5_test_results.md` before testing. The main test block has been executed and rolled back; the payment-input validation tests have also been exercised. Run any outstanding tests individually and capture genuine SQL Developer output. The bulk cursor prints only a limited sample in the repository version; execute it separately.
+6. Keep `../tests/phase5_test_results.md` synchronized with observed Oracle output and screenshot filenames. Do not mark a test PASS merely because its object compiles.
 
 Do not rerun DDL that already exists without checking the object first. Do not save test output as PASS until it has been observed in Oracle.
 
 ## Data interpretation
 
 `FN_TICKET_BALANCE` is a derived analytical estimate: fine amount + penalty-stage amounts − source-reported TOTAL_PAID. It is not an authoritative legal balance. No payment transaction history is supplied by the CSV.
+
+## Verified implementation status (13 December 2026)
+
+The user's Oracle session confirmed the following in `I_20252SEN346_KEVIN_PARK_DB` as `KEVIN_ADMIN`:
+
+- Three functions and five standalone procedures compile as VALID.
+- The package specification and package body compile as VALID.
+- The compilation-error query against USER_ERRORS returned no rows.
+- The main PL/SQL test block completed successfully and its test DML was rolled back to the savepoint.
+- Confirmed negative/boundary cases include invalid location, invalid ticket, negative penalty, duplicate penalty stage, invalid penalty stage, nonexistent ticket, negative proposed payment and proposed cumulative payment above the assessed total.
+- The main test selected a ticket with all five penalty stages, so its optional new-stage insertion test was skipped. A separate count confirmed all 89,078 tickets have exactly five penalty rows.
+- The five window-function analytics queries were executed and committed.
+
+The explicit-cursor/BULK COLLECT procedure compiled VALID. Its runtime batch-processing output has not yet been recorded in the evidence log. Screenshot files have not been supplied/verified in this repository review. See the test-results log for precise status.
