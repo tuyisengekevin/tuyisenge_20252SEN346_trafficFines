@@ -22,20 +22,28 @@ IS
     V_BALANCES T_BALANCE_LIST;
     C_BATCH_SIZE CONSTANT PLS_INTEGER := 500;
     V_TOTAL PLS_INTEGER := 0;
+    V_DISPLAYED PLS_INTEGER := 0;
+    C_MAX_DISPLAY CONSTANT PLS_INTEGER := 20;
 BEGIN
     OPEN C_UNPAID;
     LOOP
         FETCH C_UNPAID BULK COLLECT INTO V_TICKETS, V_BALANCES LIMIT C_BATCH_SIZE;
         EXIT WHEN V_TICKETS.COUNT = 0;
 
+        -- Process every fetched row, but display only the first 20
+        -- to keep SQL Developer output readable for a large dataset.
         FOR I IN 1 .. V_TICKETS.COUNT LOOP
-            DBMS_OUTPUT.PUT_LINE('Ticket ' || V_TICKETS(I) ||
-                                 ' | estimated balance ' || TO_CHAR(V_BALANCES(I), 'FM999999990D00'));
+            IF V_DISPLAYED < C_MAX_DISPLAY THEN
+                DBMS_OUTPUT.PUT_LINE('Ticket ' || V_TICKETS(I) ||
+                                     ' | estimated balance ' || TO_CHAR(V_BALANCES(I), 'FM999999990D00'));
+                V_DISPLAYED := V_DISPLAYED + 1;
+            END IF;
         END LOOP;
         V_TOTAL := V_TOTAL + V_TICKETS.COUNT;
     END LOOP;
     CLOSE C_UNPAID;
     DBMS_OUTPUT.PUT_LINE('Unpaid/part-paid tickets processed: ' || V_TOTAL);
+    DBMS_OUTPUT.PUT_LINE('Ticket details displayed: ' || V_DISPLAYED || ' (maximum ' || C_MAX_DISPLAY || ').');
 EXCEPTION
     WHEN OTHERS THEN
         IF C_UNPAID%ISOPEN THEN CLOSE C_UNPAID; END IF;
