@@ -12,6 +12,15 @@ BEGIN
     RETURN CASE WHEN V_BALANCE <= 0 THEN 'Y' ELSE 'N' END;
 EXCEPTION
     WHEN OTHERS THEN
-        RAISE_APPLICATION_ERROR(-20053, 'Unable to determine payment status: ' || SQLERRM);
+        -- Preserve application errors raised by FN_TICKET_BALANCE.
+        -- Wrap only unexpected, non-application errors with this function's error.
+        IF SQLCODE BETWEEN -20999 AND -20000 THEN
+            RAISE;
+        ELSE
+            RAISE_APPLICATION_ERROR(
+                -20053,
+                'Unable to determine payment status: ' || SQLERRM
+            );
+        END IF;
 END;
 /
