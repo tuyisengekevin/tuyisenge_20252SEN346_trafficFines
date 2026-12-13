@@ -65,26 +65,33 @@ Five analytical queries were executed in Oracle and committed in `analytics/phas
 
 The observed results included 29 agencies, 89,078 tickets in the violation grouping, and the running-total, average and previous-row calculations behaving as expected.
 
-## Remaining Phase V evidence
+## Evidence status checked on 13 December 2026
 
-| Item | Status | Next action |
-|---|---|---|
-| `PRC_LIST_UNPAID_TICKETS_BULK` runtime | Processed 55,596 unpaid/part-paid tickets; displayed 20 details (maximum 20); completed successfully | PASS |
-| Screenshot evidence | Bulk cursor screenshot is present in `screenshots/phase5/`; two new missing-ticket tests have been run, but their screenshots have not been reported | Capture remaining required screenshots, including the new exception tests |
-| Successful two-decimal rounding output | `1.239` → `1.24` confirmed in SQL Developer output | PASS |
-| Payment validation missing-ticket case | Expected `ORA-20083` rejection confirmed in SQL Developer output | PASS |
-| Final submission review | Pending | Check Phase V assignment rubric and ensure each required item has evidence |
-
-## Screenshot checklist
-
-Save authentic screenshots in `screenshots/phase5/`; use filenames that describe the evidence, for example:
+The GitHub folder `screenshots/phase5/` was checked after the latest upload. These seven PNG files are present:
 
 - `phase5_object_status.png`
-- `phase5_user_errors.png`
 - `phase5_function_procedure_tests.png`
 - `phase5_exception_tests.png`
 - `phase5_payment_validation.png`
-- `phase5_analytics_queries.png`
-- `phase5_bulk_cursor_output.png`
+- `phase5_bulk_cursor_execution.png`
+- `phase5_analytics_rankings.png`
+- `phase5_analytics_advanced.png`
 
-These are suggested filenames only. Add them to this log only after the corresponding screenshots have actually been captured.
+The folder also contains `README.md`. This verifies that the files exist in the repository; it does not independently verify every detail visible inside each image. The analytics evidence is split across the rankings screenshot (agency and violation-code rankings) and advanced screenshot (running total, agency-average comparison and previous-ticket comparison).
+
+## Final Phase V review checklist
+
+| Requirement from assignment | Current evidence/status |
+|---|---|
+| 3–5 procedures | Five standalone procedures are compiled VALID and documented. |
+| 3–5 functions | Three functions are compiled VALID and tested. |
+| Package specification and body, including a private helper | Both package objects are VALID; private existence-check helper is documented. |
+| Explicit cursor and bulk processing | Explicit cursor with BULK COLLECT, LIMIT 500; runtime processed 55,596 unpaid/part-paid tickets and displayed at most 20 details. |
+| 3–5 window-function analyses | Five queries executed: DENSE_RANK, RANK, SUM OVER, AVG OVER and LAG. |
+| Exception handling | Expected invalid-input cases were tested and documented; all objects compile with no USER_ERRORS. |
+| Transactions | SAVEPOINT and ROLLBACK were used in the main test block; test DML was rolled back. |
+| Testing and evidence | Test results are recorded; seven screenshot files are present in the repository folder. |
+| Design questions and code conventions | Answers are in `plsql/README.md`. |
+| Script headers | Confirm all individual scripts include name, student ID, group and project name before final submission. |
+
+**Remaining verification caution:** The rubric expects normal, edge-case and invalid tests for every subprogram. The existing log records the tests observed so far, but this final review has not independently inspected every individual test block or every screenshot image. Do not claim complete rubric compliance until those checks are made. Also confirm that the package's public operations and private helper are described consistently with the submitted package source.
