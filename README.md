@@ -93,13 +93,14 @@ The PDB, administrator, tablespaces, quotas and CDB ARCHIVELOG mode were configu
 - [Procedures](plsql/procedures/)
 - [Functions](plsql/functions/)
 - [Package](plsql/packages/)
-- [Window-function analytics](plsql/analytics/)
+- [Five window-function analytics queries](analytics/phase5_analytics.sql)
 - [Phase V test script](tests/phase5_plsql_tests.sql)
-- [IN OUT parameter validation test](tests/phase5_payment_input_tests.sql)
-- [Test-results template](tests/phase5_test_results.md)
+- [IN OUT parameter validation tests](tests/phase5_payment_input_tests.sql)
+- [Recorded test results and outstanding evidence](tests/phase5_test_results.md)
 
-The repository now contains five procedures (including IN, OUT and IN OUT parameter modes), three functions, one package, an explicit cursor using BULK COLLECT, and four window-function analyses. **Status: scripts prepared; compilation and testing in the user's PDB are pending.**
+**Implementation status: implemented and compiled in the user's Oracle PDB.** The user confirmed five standalone procedures, three functions, and the package specification/body are VALID; the USER_ERRORS query returned no rows. The main test block completed and was rolled back. Confirmed tests include balance and fully-paid calculations, agency count, disposition/location updates, invalid location/ticket rejection, negative penalty rejection, duplicate-stage rejection, invalid penalty-stage rejection, nonexistent-ticket rejection and package operations. The payment-input procedure's negative and over-assessed cumulative amount checks were also exercised. All 89,078 loaded tickets have five penalty-stage records, so a valid new-stage insertion test was skipped to protect the dataset.
 
+Five analytics queries using DENSE_RANK, RANK, SUM OVER, AVG OVER and LAG were executed and committed in `analytics/phase5_analytics.sql`. The bulk cursor procedure compiled VALID; its full execution output and screenshot evidence still need to be captured. The repository test-results file distinguishes verified tests from tests still requiring evidence. Do not describe the validation procedure as payment processing: it validates a proposed cumulative amount and does not create payment transactions or update PARKING_TICKET.
 ### Phase VI — Advanced Programming and Auditing
 - [HOLIDAYS and audit-log table script](plsql/triggers/01_holidays_and_audit_tables.sql)
 - [Date-policy function](plsql/triggers/02_fn_dml_restriction_reason.sql)
@@ -136,7 +137,7 @@ The implementation is designed to deny protected-table DML on weekdays and on da
 5. Create the staging table with `database/dml/01_create_staging_table.sql` once, then import the unchanged CSV using SQL Developer Import Data. Expected staging count is 89,078; reconcile any different count before loading.
 6. Review and run `database/dml/02_clean_and_load_normalized_tables.sql` only after confirming the source timestamp format and all staging validations.
 7. Run Phase IV constraints, referential-action tests, indexes, views and validation scripts in the order documented in `docs/phase4/README.md`.
-8. Compile Phase V functions, procedures and package in the order documented in `plsql/README.md`; run analytics and tests.
+8. Phase V objects have been compiled and several tests executed in the user's existing PDB. Review `plsql/README.md` and `tests/phase5_test_results.md` before rerunning tests; run the bulk cursor separately and capture its output.
 9. Run Phase VI scripts in dependency order: tables → function → audit writer → enforcement procedure → simple triggers → compound trigger → approved role/grants. Insert only verified holiday dates.
 10. Run all test scripts, record expected versus actual results, and save screenshots showing the PDB name.
 11. Connect Power BI to the project PDB using a dedicated least-privilege reporting account; create the actual PBIX report, complete the final presentation and live demonstration.
