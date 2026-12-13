@@ -1,7 +1,7 @@
 -- Name: TUYISENGE Kevin | Student ID: 20252SEN346 | Group: I
 -- Project: Parking Violations Analytics and Fine Management System
 -- PDB: I_20252SEN346_KEVIN_PARK_DB
--- Add this block to the Phase V tests after PRC_VALIDATE_PAYMENT_INPUT compiles.
+-- Run separately after PRC_VALIDATE_PAYMENT_INPUT compiles. The over-assessment value is intentionally large but fits the input column precision observed in testing.
 SET SERVEROUTPUT ON;
 DECLARE
     V_TICKET PARKING_TICKET.TICKET_NUMBER%TYPE;
@@ -30,7 +30,7 @@ BEGIN
     END;
 
     BEGIN
-        V_AMOUNT := 99999999.99;
+        V_AMOUNT := 999999.99;
         PRC_VALIDATE_PAYMENT_INPUT(V_TICKET, V_AMOUNT, V_MESSAGE);
         RAISE_APPLICATION_ERROR(-20912, 'FAIL: overpayment was accepted.');
     EXCEPTION
