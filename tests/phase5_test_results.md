@@ -28,6 +28,7 @@ Oracle displayed 10 object rows: three functions, five procedures, and the packa
 | `PRC_SET_TICKET_DISPOSITION` | One row updated | PASS |
 | `PRC_SET_TICKET_LOCATION` | One row updated | PASS |
 | `PRC_SET_TICKET_DISPOSITION` missing-ticket case | Printed `PASS: nonexistent ticket was rejected.`; expected `ORA-20061` | PASS |
+| `PRC_SET_TICKET_DISPOSITION` invalid disposition code | Tested existing ticket `271253522` with code `99999`; Oracle printed `PASS: Invalid disposition code rejected.` and `ORA-20074: The supplied disposition code does not exist.` | PASS |
 | `PRC_SET_TICKET_LOCATION` missing-ticket case | Printed `PASS: nonexistent ticket was rejected.`; expected `ORA-20064` | PASS |
 | Invalid location | Printed `PASS: invalid location was rejected.` | PASS |
 | Invalid ticket | Printed `PASS: invalid ticket was rejected.` | PASS |
@@ -39,7 +40,7 @@ Oracle displayed 10 object rows: three functions, five procedures, and the packa
 | Package disposition | One row updated | PASS |
 | Main test transaction | `ROLLBACK TO PHASE5_TEST_START` completed; SQL Developer reported rollback complete | PASS |
 
-The expanded main test block completed successfully and reported “No unused penalty stage on selected ticket; insert test skipped.” This was expected after checking the dataset: each of the 89,078 tickets has exactly five penalty rows (one each for stages 1–5). No artificial penalty row was inserted into the production-like project dataset.
+The invalid-disposition test was separately executed successfully on 13 December 2026: code `99999` fits the `NUMBER(5,0)` column but is absent from the lookup table, and the procedure returned the intended `ORA-20074`. This test is now included in the reusable Phase V test script. The expanded main test block completed successfully and reported “No unused penalty stage on selected ticket; insert test skipped.” This was expected after checking the dataset: each of the 89,078 tickets has exactly five penalty rows (one each for stages 1–5). No artificial penalty row was inserted into the production-like project dataset.
 
 ## Payment-input validation tests
 
