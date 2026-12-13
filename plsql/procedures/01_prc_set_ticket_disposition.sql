@@ -22,7 +22,12 @@ EXCEPTION
     WHEN DUP_VAL_ON_INDEX THEN
         RAISE_APPLICATION_ERROR(-20062, 'The supplied disposition update conflicts with a unique rule.');
     WHEN OTHERS THEN
-        IF SQLCODE BETWEEN -20999 AND -20000 THEN RAISE; END IF;
-        RAISE_APPLICATION_ERROR(-20063, 'Disposition was not updated: ' || SQLERRM);
+        IF SQLCODE BETWEEN -20999 AND -20000 THEN
+            RAISE;
+        ELSIF SQLCODE = -2291 THEN
+            RAISE_APPLICATION_ERROR(-20074, 'The supplied disposition code does not exist.');
+        ELSE
+            RAISE_APPLICATION_ERROR(-20063, 'Disposition was not updated: ' || SQLERRM);
+        END IF;
 END;
 /
