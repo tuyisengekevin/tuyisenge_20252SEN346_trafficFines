@@ -32,6 +32,32 @@ BEGIN
     PRC_SET_TICKET_LOCATION(V_TICKET, V_LOCATION, V_ROWS);
     DBMS_OUTPUT.PUT_LINE('Location rows updated: ' || V_ROWS);
 
+    -- A nonexistent ticket must be rejected by the disposition procedure.
+    BEGIN
+        PRC_SET_TICKET_DISPOSITION(-999999999, 1, V_ROWS);
+        RAISE_APPLICATION_ERROR(-20905, 'FAIL: nonexistent disposition ticket was accepted.');
+    EXCEPTION
+        WHEN OTHERS THEN
+            IF SQLCODE = -20061 THEN
+                DBMS_OUTPUT.PUT_LINE('PASS: nonexistent disposition ticket was rejected.');
+            ELSE
+                RAISE;
+            END IF;
+    END;
+
+    -- A nonexistent ticket must be rejected by the location procedure.
+    BEGIN
+        PRC_SET_TICKET_LOCATION(-999999999, 1, V_ROWS);
+        RAISE_APPLICATION_ERROR(-20906, 'FAIL: nonexistent location ticket was accepted.');
+    EXCEPTION
+        WHEN OTHERS THEN
+            IF SQLCODE = -20064 THEN
+                DBMS_OUTPUT.PUT_LINE('PASS: nonexistent location ticket was rejected.');
+            ELSE
+                RAISE;
+            END IF;
+    END;
+
     -- Invalid location foreign key must be rejected with a clear message.
     BEGIN
         PRC_SET_TICKET_LOCATION(V_TICKET, -999999, V_ROWS);
@@ -124,5 +150,5 @@ FROM USER_ERRORS
 WHERE NAME IN ('FN_TICKET_BALANCE','FN_IS_TICKET_FULLY_PAID',
  'FN_AGENCY_TICKET_COUNT','PRC_SET_TICKET_DISPOSITION',
  'PRC_SET_TICKET_LOCATION','PRC_ADD_PENALTY_STAGE',
- 'PRC_LIST_UNPAID_TICKETS_BULK','PKG_TICKET_OPERATIONS')
+ 'PRC_LIST_UNPAID_TICKETS_BULK','PRC_VALIDATE_PAYMENT_INPUT','PKG_TICKET_OPERATIONS')
 ORDER BY NAME, SEQUENCE;
