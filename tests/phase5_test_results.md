@@ -46,8 +46,8 @@ The main test block reported “No unused penalty stage on selected ticket; inse
 | Negative proposed cumulative amount | Expected `ORA-20081` rejection observed | PASS |
 | Proposed cumulative amount above fine plus penalties | Expected `ORA-20082` rejection observed using a value that fits the input numeric type | PASS |
 | Valid proposed amount | A valid proposed amount of 10.25 completed in the earlier test session | PASS |
-| Rounding demonstration to two decimal places | No exact successful rounding output recorded in the available test evidence | NOT YET EVIDENCED |
-| Nonexistent ticket in payment validation | Not yet reported as tested | PENDING |
+| Rounding demonstration to two decimal places | Input 1.239 was normalized and displayed as 1.24; valid amount message returned | PASS |
+| Nonexistent ticket in payment validation | Printed `PASS: nonexistent ticket was rejected.`; expected `ORA-20083` | PASS |
 
 **Important scope note:** `PRC_VALIDATE_PAYMENT_INPUT` validates a proposed cumulative amount and returns a message. It does not update `PARKING_TICKET` or create a payment transaction. The source CSV does not provide a payment ledger.
 
@@ -67,10 +67,10 @@ The observed results included 29 agencies, 89,078 tickets in the violation group
 
 | Item | Status | Next action |
 |---|---|---|
-| `PRC_LIST_UNPAID_TICKETS_BULK` runtime | Compiled VALID; runtime output not captured in this log | Execute separately and capture the batch summary |
-| Screenshot evidence | Not yet verified in repository | Save genuine SQL Developer screenshots showing the PDB and actual output |
-| Successful two-decimal rounding output | Not yet evidenced | Run the valid rounding case and record the exact displayed value |
-| Payment validation missing-ticket case | Pending | Test expected `ORA-20083` rejection |
+| `PRC_LIST_UNPAID_TICKETS_BULK` runtime | Processed 55,596 unpaid/part-paid tickets; displayed 20 details (maximum 20); completed successfully | PASS |
+| Screenshot evidence | User reports capturing the bulk cursor SQL Developer screenshot; repository presence has not been independently verified | Confirm the screenshot is committed under `screenshots/phase5/` and capture remaining required screenshots |
+| Successful two-decimal rounding output | `1.239` → `1.24` confirmed in SQL Developer output | PASS |
+| Payment validation missing-ticket case | Expected `ORA-20083` rejection confirmed in SQL Developer output | PASS |
 | Final submission review | Pending | Check Phase V assignment rubric and ensure each required item has evidence |
 
 ## Screenshot checklist
