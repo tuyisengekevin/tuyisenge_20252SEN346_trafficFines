@@ -1,0 +1,445 @@
+
+TKPROF: Release 21.0.0.0.0 - Development on Mon Dec 14 10:28:49 2026
+
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+
+Trace file: C:\USERS\HP\DOWNLOADS\diag\rdbms\oracle\oracle\trace\oracle_ora_3908.trc
+Sort options: default
+
+********************************************************************************
+count    = number of times OCI procedure was executed
+cpu      = cpu time in seconds executing 
+elapsed  = elapsed time in seconds executing
+disk     = number of physical reads of buffers from disk
+query    = number of buffers gotten for consistent read
+current  = number of buffers gotten in current mode (usually for update)
+rows     = number of rows processed by the fetch or execute call
+********************************************************************************
+
+The following statements encountered a error during parse:
+
+/* SQL Analyze(146,0) */ SELECT FINE_AMOUNT, TOTAL_PAID
+    INTO V_FINE_AMOUNT, V_TOTAL_PAID
+    FROM PARKING_TICKET
+    WHERE TICKET_NUMBER = V_TICKET_NUMBER
+
+Error encountered: ORA-00904
+--------------------------------------------------------------------------------
+/* SQL Analyze(146,0) */ SELECT
+            A.AGENCY_CODE,
+            A.AGENCY_NAME,
+            COUNT(P.TICKET_NUMBER) AS TICKET_COUNT,
+            SUM(P.FINE_AMOUNT) AS TOTAL_FINES
+        FROM ISSUING_AGENCY A
+        LEFT JOIN PARKING_TICKET P
+            ON A.AGENCY_CODE = P.AGENCY_CODE
+        GROUP BY A.AGENCY_CODE, A.AGENCY_NAME
+        ORDER BY A.AGENCY_CODE
+
+Error encountered: ORA-10980
+********************************************************************************
+
+BEGIN
+    DBMS_SESSION.SESSION_TRACE_ENABLE(
+        WAITS => TRUE,
+        BINDS => TRUE
+    );
+    DBMS_OUTPUT.PUT_LINE('SQL Trace enabled for transaction 1.');
+END;
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        0      0.00       0.00          0          0          0           0
+Execute      1      0.01       0.03          2        194          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        1      0.01       0.03          2        194          0           1
+
+Misses in library cache during parse: 0
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108  
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  SQL*Net message to client                       1        0.00          0.00
+  SQL*Net message from client                     1        0.00          0.00
+********************************************************************************
+
+declare
+    l_line varchar2(32767);
+    l_done number;
+    l_buffer varchar2(32767) := '';
+    l_lengthbuffer number := 0;
+    l_lengthline number := 0;
+begin 
+  loop 
+    dbms_output.get_line( l_line, l_done ); 
+    if (l_buffer is null) then 
+      l_lengthbuffer := 0; 
+    else 
+      l_lengthbuffer := length(l_buffer); 
+    end if; 
+    if (l_line is null) then 
+      l_lengthline := 0; 
+    else 
+      l_lengthline := length(l_line); 
+    end if; 
+  exit when l_lengthbuffer + l_lengthline > :maxbytes OR l_lengthbuffer + l_lengthline > 32767 OR l_done = 1; 
+  l_buffer := l_buffer || l_line || chr(10); 
+    end loop; 
+    :done := l_done; 
+    :buffer := l_buffer; 
+    :line := l_line; 
+end;
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        4      0.00       0.00          0          0          0           0
+Execute      5      0.00       0.00          0          0          0           5
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        9      0.00       0.00          0          0          0           5
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 108  
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  SQL*Net message to client                       5        0.00          0.00
+  SQL*Net message from client                     5       80.17        162.45
+********************************************************************************
+
+begin
+dbms_utility.expand_sql_text
+( input_sql_text => :sql,
+output_sql_text => :x );
+end;
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        2      0.00       0.00          0          0          0           0
+Execute      2      0.00       0.00          0          0          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        4      0.00       0.00          0          0          0           1
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 108  
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  SQL*Net break/reset to client                   2        0.00          0.00
+  SQL*Net message to client                       2        0.00          0.00
+  SQL*Net message from client                     2        1.48          1.48
+********************************************************************************
+
+SQL ID: d77x6f7gw9hfv Plan Hash: 0
+
+begin dbms_output.enable(1000000); end;
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          0           1
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 108  
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  SQL*Net message to client                       1        0.00          0.00
+  SQL*Net message from client                     1        0.03          0.03
+********************************************************************************
+
+DECLARE
+    V_TICKET_NUMBER NUMBER := 271253522;
+    V_FINE_AMOUNT NUMBER;
+    V_TOTAL_PAID NUMBER;
+    V_BALANCE NUMBER;
+BEGIN
+    SELECT FINE_AMOUNT, TOTAL_PAID
+    INTO V_FINE_AMOUNT, V_TOTAL_PAID
+    FROM PARKING_TICKET
+    WHERE TICKET_NUMBER = V_TICKET_NUMBER;
+    V_BALANCE := V_FINE_AMOUNT - V_TOTAL_PAID;
+    DBMS_OUTPUT.PUT_LINE('Ticket: ' || V_TICKET_NUMBER);
+    DBMS_OUTPUT.PUT_LINE('Fine: ' || V_FINE_AMOUNT);
+    DBMS_OUTPUT.PUT_LINE('Paid: ' || V_TOTAL_PAID);
+    DBMS_OUTPUT.PUT_LINE('Balance: ' || V_BALANCE);
+END;
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          0           1
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108  
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  SQL*Net message to client                       1        0.00          0.00
+  SQL*Net message from client                     1        0.00          0.00
+********************************************************************************
+
+SQL ID: 2ft2usj03dutt Plan Hash: 1933967502
+
+SELECT FINE_AMOUNT, TOTAL_PAID 
+FROM
+ PARKING_TICKET WHERE TICKET_NUMBER = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          3          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          3          0           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  TABLE ACCESS BY INDEX ROWID PARKING_TICKET (cr=3 pr=0 pw=0 time=146 us starts=1 cost=2 size=14 card=1)
+         1          1          1   INDEX UNIQUE SCAN PK_PARKING_TICKET (cr=2 pr=0 pw=0 time=102 us starts=1 cost=1 size=0 card=1)(object id 76772)
+
+********************************************************************************
+
+BEGIN
+    DBMS_SESSION.SESSION_TRACE_DISABLE;
+    DBMS_OUTPUT.PUT_LINE('SQL Trace disabled for transaction 1.');
+END;
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          0           1
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108  
+********************************************************************************
+
+BEGIN
+    DBMS_SESSION.SESSION_TRACE_ENABLE(
+        WAITS => TRUE,
+        BINDS => TRUE
+    );
+    DBMS_OUTPUT.PUT_LINE('SQL Trace enabled for transaction 2.');
+END;
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        0      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        1      0.00       0.00          0          0          0           1
+
+Misses in library cache during parse: 0
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108  
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  SQL*Net message to client                       1        0.00          0.00
+  SQL*Net message from client                     1        0.00          0.00
+********************************************************************************
+
+DECLARE
+    V_AGENCY_COUNT NUMBER := 0;
+BEGIN
+    FOR R IN (
+        SELECT
+            A.AGENCY_CODE,
+            A.AGENCY_NAME,
+            COUNT(P.TICKET_NUMBER) AS TICKET_COUNT,
+            SUM(P.FINE_AMOUNT) AS TOTAL_FINES
+        FROM ISSUING_AGENCY A
+        LEFT JOIN PARKING_TICKET P
+            ON A.AGENCY_CODE = P.AGENCY_CODE
+        GROUP BY A.AGENCY_CODE, A.AGENCY_NAME
+        ORDER BY A.AGENCY_CODE
+    )
+    LOOP
+        V_AGENCY_COUNT := V_AGENCY_COUNT + 1;
+        DBMS_OUTPUT.PUT_LINE(
+            R.AGENCY_NAME ||
+            ' | Tickets: ' || R.TICKET_COUNT ||
+            ' | Fines: ' || NVL(R.TOTAL_FINES, 0)
+        );
+    END LOOP;
+    DBMS_OUTPUT.PUT_LINE(
+        'Agencies processed: ' || V_AGENCY_COUNT
+    );
+END;
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.01          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.01          0          0          0           1
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108  
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  SQL*Net message to client                       1        0.00          0.00
+  SQL*Net message from client                     1        0.00          0.00
+********************************************************************************
+
+SQL ID: 5d29q98d5827s Plan Hash: 1157808662
+
+SELECT A.AGENCY_CODE, A.AGENCY_NAME, COUNT(P.TICKET_NUMBER) AS TICKET_COUNT, 
+  SUM(P.FINE_AMOUNT) AS TOTAL_FINES 
+FROM
+ ISSUING_AGENCY A LEFT JOIN PARKING_TICKET P ON A.AGENCY_CODE = P.AGENCY_CODE 
+  GROUP BY A.AGENCY_CODE, A.AGENCY_NAME ORDER BY A.AGENCY_CODE 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.01       0.02          0          0          1           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.01       0.04          0       1006          0          29
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.02       0.07          0       1006          1          29
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+        29         29         29  MERGE JOIN OUTER (cr=1006 pr=0 pw=0 time=49484 us starts=1 cost=283 size=1711 card=29)
+        29         29         29   TABLE ACCESS BY INDEX ROWID ISSUING_AGENCY (cr=2 pr=0 pw=0 time=1311 us starts=1 cost=2 size=870 card=29)
+        29         29         29    INDEX FULL SCAN PK_ISSUING_AGENCY (cr=1 pr=0 pw=0 time=146 us starts=1 cost=1 size=0 card=29)(object id 76760)
+        29         29         29   SORT JOIN (cr=1004 pr=0 pw=0 time=48011 us starts=29 cost=281 size=841 card=29)
+        29         29         29    VIEW  VW_GBC_5 (cr=1004 pr=0 pw=0 time=47568 us starts=1 cost=280 size=841 card=29)
+        29         29         29     HASH GROUP BY (cr=1004 pr=0 pw=0 time=47546 us starts=1 cost=280 size=203 card=29)
+     89078      89078      89078      TABLE ACCESS FULL PARKING_TICKET (cr=1004 pr=0 pw=0 time=30734 us starts=1 cost=275 size=623546 card=89078)
+
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  PGA memory operation                            3        0.00          0.00
+********************************************************************************
+
+BEGIN
+    DBMS_SESSION.SESSION_TRACE_DISABLE;
+    DBMS_OUTPUT.PUT_LINE('SQL Trace disabled for transaction 2.');
+END;
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.01       0.00          0          0          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.01       0.00          0          0          0           1
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108  
+
+
+
+********************************************************************************
+
+OVERALL TOTALS FOR ALL NON-RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse       11      0.00       0.02          0          0          0           0
+Execute     14      0.03       0.05          2        194          0          13
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       25      0.03       0.08          2        194          0          13
+
+Misses in library cache during parse: 4
+Misses in library cache during execute: 2
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  SQL*Net message to client                      15        0.00          0.00
+  SQL*Net message from client                    15       80.17        164.92
+  SQL*Net break/reset to client                   2        0.00          0.00
+  PGA memory operation                            5        0.00          0.00
+
+
+OVERALL TOTALS FOR ALL RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse       13      0.01       0.03          0          0          1           0
+Execute     13      0.01       0.04          0          2          4           1
+Fetch       12      0.01       0.05          0       1022          0          36
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       38      0.04       0.12          0       1024          5          37
+
+Misses in library cache during parse: 8
+Misses in library cache during execute: 7
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  PGA memory operation                            9        0.00          0.00
+
+   11  user  SQL statements in session.
+    9  internal SQL statements in session.
+   20  SQL statements in session.
+********************************************************************************
+Trace file: C:\USERS\HP\DOWNLOADS\diag\rdbms\oracle\oracle\trace\oracle_ora_3908.trc
+Trace file compatibility: 12.2.0.0
+Sort options: default
+
+       2  sessions in tracefile.
+      11  user  SQL statements in trace file.
+       9  internal SQL statements in trace file.
+      20  SQL statements in trace file.
+      17  unique SQL statements in trace file.
+     822  lines in trace file.
+     285  elapsed seconds in trace file.
+
+

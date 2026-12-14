@@ -1,0 +1,830 @@
+Trace file C:\USERS\HP\DOWNLOADS\diag\rdbms\oracle\oracle\trace\oracle_ora_3908.trc
+Oracle Database 21c Enterprise Edition Release 21.0.0.0.0 - Production
+Version 21.3.0.0.0
+Build label:    RDBMS_21.3.0.0.0_WINDOWS.X64_210927
+Windows NT Version V10.0  OS Build 19045
+ORACLE_HOME = C:\Users\HP\Downloads\db
+Node name           : DESKTOP-CDEK5FJ
+CPU                 : 4 - type 86642 physical cores
+Process Affinity    : 0x0000000000000000
+Memory (Avail/Total): Ph:3362M/8072M, Ph+PgF:9657M/14984M 
+Instance name: oracle
+Redo thread mounted by this instance: 0 <none>
+Oracle process number: 0
+Windows thread id: 3908, image: 
+
+
+*** 2026-11-04T12:56:20.383950+02:00 (CDB$ROOT(1))
+2026-11-04 12:56:20.222 : fsd_notify_cb: FsDirect not implemented
+
+*** 2026-11-04T12:56:21.376395+02:00 (CDB$ROOT(1))
+*** SESSION ID:(12.4794) 2026-11-04T12:56:21.376395+02:00
+*** SERVICE NAME:() 2026-11-04T12:56:21.376395+02:00
+*** MODULE NAME:(oradim.exe) 2026-11-04T12:56:21.376395+02:00
+*** ACTION NAME:() 2026-11-04T12:56:21.376395+02:00
+*** CLIENT DRIVER:(OCI) 2026-11-04T12:56:21.376395+02:00
+*** CONTAINER ID:(1) 2026-11-04T12:56:21.376395+02:00
+*** CLIENT IP:(N/A) 2026-11-04T12:56:21.376395+02:00
+ 
+2026-11-04 12:56:21.376 : [ default][ default] ut_read_reg:2:ocr registry key SOFTWARE\Oracle\olr cannot be opened. error 2
+2026-11-04 12:56:21.376 : [ default][ default] ut_read_reg:2:ocr registry key SOFTWARE\Oracle\ocr cannot be opened. error 2
+
+*** 2026-11-04T12:56:22.235568+02:00 (CDB$ROOT(1))
+2026-11-04 12:56:22.235 : [ default][ default] ut_read_reg:2:ocr registry key SOFTWARE\Oracle\olr cannot be opened. error 2
+2026-11-04 12:56:22.235 : [ default][ default] ut_read_reg:2:ocr registry key SOFTWARE\Oracle\ocr cannot be opened. error 2
+2026-11-04 12:56:22.235 : [ default][ default] ut_read_reg:2:ocr registry key SOFTWARE\Oracle\olr cannot be opened. error 2
+2026-11-04 12:56:22.235 : [ default][ default] ut_read_reg:2:ocr registry key SOFTWARE\Oracle\ocr cannot be opened. error 2
+2026-11-04 12:56:22.235 : [ default][ default] ut_read_reg:2:ocr registry key SOFTWARE\Oracle\olr cannot be opened. error 2
+2026-11-04 12:56:22.235 : [ default][ default] ut_read_reg:2:ocr registry key SOFTWARE\Oracle\ocr cannot be opened. error 2
+
+*** 2026-11-04T12:56:23.204089+02:00 (CDB$ROOT(1))
+2026-11-04 12:56:23.204 : [ default][ default] ut_read_reg:2:ocr registry key SOFTWARE\Oracle\olr cannot be opened. error 2
+2026-11-04 12:56:23.204 : [ default][ default] ut_read_reg:2:ocr registry key SOFTWARE\Oracle\ocr cannot be opened. error 2
+2026-11-04 12:56:23.500 : [ default][ default] ut_read_reg:2:ocr registry key SOFTWARE\Oracle\olr cannot be opened. error 2
+2026-11-04 12:56:23.500 : [ default][ default] ut_read_reg:2:ocr registry key SOFTWARE\Oracle\ocr cannot be opened. error 2
+Successfully allocated 3 recovery slaves
+Using 45 overflow buffers per recovery slave
+Thread 1 checkpoint: logseq 180, block 2, scn 0x000000000ac7399e
+kctdrsrt: on-disk rba 180.60074.0
+  cache-low rba: logseq 180, block 60028
+    on-disk rba: logseq 180, block 60074, scn 0x000000000ac78ed3
+Synchronized sync destination connectivity mask for thread 1 is 0x0
+Using largest hash table of 262144 entries (2Mb), htbl_size = 2097232, max_alloc = 2147467264
+
+*** 2026-11-04T12:56:23.703971+02:00 (CDB$ROOT(1))
+Started writing zeroblks thread 1 seq 180 blocks 60074-60081
+
+*** 2026-11-04T12:56:23.719591+02:00 (CDB$ROOT(1))
+Completed writing zeroblks thread 1 seq 180
+==== Redo read statistics for thread 1 ====
+Total physical reads (from disk and memory): 4096Kb
+-- Redo read_disk statistics --
+Read rate (ASYNC): 23Kb in 0.12s => 0.19 Mb/sec
+Longest record: 2Kb, moves: 0/98 (0%)
+Change moves: 9/68 (13%), moved: 0Mb
+Longest LWN: 5Kb, moves: 0/20 (0%), moved: 0Mb
+Last redo scn: 0x000000000ac78ed1 (180850385)
+----------------------------------------------
+----- Recovery Hash Table Statistics ---------
+Hash table buckets = 262144
+Longest hash chain = 1
+Average hash chain = 10/10 = 1.0
+Max compares per lookup = 1
+Avg compares per lookup = 32/114 = 0.3
+----------------------------------------------
+
+*** 2026-11-04T12:56:23.797698+02:00 (CDB$ROOT(1))
+KCRA: start recovery claims for 10 data blocks
+
+*** 2026-11-04T12:56:23.875806+02:00 (CDB$ROOT(1))
+KCRA: blocks processed = 10/10, claimed = 10, eliminated = 0
+
+*** 2026-11-04T12:56:23.891427+02:00 (CDB$ROOT(1))
+Recovery of Online Redo Log: Thread 1 Group 3 Seq 180 Reading mem 0
+
+*** 2026-11-04T12:56:23.907047+02:00 (CDB$ROOT(1))
+Completed redo application of 0.00MB
+
+*** 2026-11-04T12:56:23.985154+02:00 (CDB$ROOT(1))
+Completed recovery checkpoint
+2026-11-04 12:56:23.985 : [ default][ default] ut_read_reg:2:ocr registry key SOFTWARE\Oracle\olr cannot be opened. error 2
+2026-11-04 12:56:23.985 : [ default][ default] ut_read_reg:2:ocr registry key SOFTWARE\Oracle\ocr cannot be opened. error 2
+----- Recovery Hash Table Statistics ---------
+Hash table buckets = 262144
+Longest hash chain = 1
+Average hash chain = 10/10 = 1.0
+Max compares per lookup = 1
+Avg compares per lookup = 16/42 = 0.4
+----------------------------------------------
+Recovery sets nab of thread 1 seq 180 to 60074 with 8 zeroblks
+
+*** 2026-11-04T12:56:25.391831+02:00 (CDB$ROOT(1))
+2026-11-04 12:56:25.391 : [ default][ default] ut_read_reg:2:ocr registry key SOFTWARE\Oracle\olr cannot be opened. error 2
+2026-11-04 12:56:25.391 : [ default][ default] ut_read_reg:2:ocr registry key SOFTWARE\Oracle\ocr cannot be opened. error 2
+
+*** 2026-11-04T12:56:29.347824+02:00 (CDB$ROOT(1))
+Information: Dictionary Credential Encryption is NOT enabledk2vini(): Renabled RECO functionality
+joxcsys_required_dirobj_exists: directory object exists with required path C:\USERS\HP\DOWNLOADS\DB\JAVAVM\ADMIN\, pid 7272 cid 1
+
+*** 2026-11-04T12:56:30.722497+02:00 (CDB$ROOT(1))
+2026-11-04 12:56:30.722 : [ default][ default] ut_read_reg:2:ocr registry key SOFTWARE\Oracle\olr cannot be opened. error 2
+2026-11-04 12:56:30.722 : [ default][ default] ut_read_reg:2:ocr registry key SOFTWARE\Oracle\ocr cannot be opened. error 2
+2026-11-04 12:56:30.722 : [ default][ default] ut_read_reg:2:ocr registry key SOFTWARE\Oracle\olr cannot be opened. error 2
+2026-11-04 12:56:30.722 : [ default][ default] ut_read_reg:2:ocr registry key SOFTWARE\Oracle\ocr cannot be opened. error 2
+
+*** 2026-11-04T12:56:31.722262+02:00 (CDB$ROOT(1))
+2026-11-04 12:56:31.722 : [ default][ default] ut_read_reg:2:ocr registry key SOFTWARE\Oracle\olr cannot be opened. error 2
+2026-11-04 12:56:31.722 : [ default][ default] ut_read_reg:2:ocr registry key SOFTWARE\Oracle\ocr cannot be opened. error 2
+2026-11-04 12:56:31.722 : [ default][ default] ut_read_reg:2:ocr registry key SOFTWARE\Oracle\olr cannot be opened. error 2
+2026-11-04 12:56:31.722 : [ default][ default] ut_read_reg:2:ocr registry key SOFTWARE\Oracle\ocr cannot be opened. error 2
+2026-11-04 12:56:31.722 : [ default][ default] ut_read_reg:2:ocr registry key SOFTWARE\Oracle\olr cannot be opened. error 2
+2026-11-04 12:56:31.722 : [ default][ default] ut_read_reg:2:ocr registry key SOFTWARE\Oracle\ocr cannot be opened. error 2
+
+*** 2026-11-04T12:56:38.368370+02:00 (KE_PDB_20252SEN346(5))
+ksws_start_local_svc:rc=0
+joxcsys_required_dirobj_exists: directory object exists with required path C:\USERS\HP\DOWNLOADS\DB\JAVAVM\ADMIN\, pid 7272 cid 5
+
+*** 2026-11-04T12:56:39.346099+02:00 (CDB$ROOT(1))
+ksmddg: DGA destroyed
+Trace file C:\USERS\HP\DOWNLOADS\diag\rdbms\oracle\oracle\trace\oracle_ora_3908.trc
+Oracle Database 21c Enterprise Edition Release 21.0.0.0.0 - Production
+Version 21.3.0.0.0
+Build label:    RDBMS_21.3.0.0.0_WINDOWS.X64_210927
+Windows NT Version V10.0  OS Build 19045
+ORACLE_HOME = C:\Users\HP\Downloads\db
+Node name           : DESKTOP-CDEK5FJ
+CPU                 : 4 - type 86642 physical cores
+Process Affinity    : 0x0000000000000000
+Memory (Avail/Total): Ph:1581M/8072M, Ph+PgF:5060M/14984M 
+Instance name: oracle
+Redo thread mounted by this instance: 1
+Oracle process number: 0
+Windows thread id: 3908, image: 
+
+
+*** 2026-12-13T19:13:41.002981+02:00 (CDB$ROOT(1))
+2026-12-13 19:13:41.000 : fsd_notify_cb: FsDirect not implemented
+=====================
+
+*** 2026-12-14T00:59:26.119442+02:00 (I_20252SEN346_KEVIN_PARK_DB(4))
+*** SESSION ID:(146.29973) 2026-12-14T00:59:26.119442+02:00
+*** SERVICE NAME:(i_20252sen346_kevin_park_db) 2026-12-14T00:59:26.119442+02:00
+*** MODULE NAME:(SQL Developer) 2026-12-14T00:59:26.120439+02:00
+*** ACTION NAME:(Ticket DML rows checked: 1) 2026-12-14T00:59:26.120439+02:00
+*** CLIENT DRIVER:(jdbcthin : 21.8.0.0.0) 2026-12-14T00:59:26.120439+02:00
+*** CONTAINER ID:(4) 2026-12-14T00:59:26.120439+02:00
+*** CLIENT IP:(127.0.0.1) 2026-12-14T00:59:26.121437+02:00
+ 
+PARSING IN CURSOR #3185368238392 len=169 dep=0 uid=108 oct=47 lid=108 tim=21949966054 hv=1961652765 ad='7ffb242a3018' sqlid='9qnd205ufswhx'
+BEGIN
+    DBMS_SESSION.SESSION_TRACE_ENABLE(
+        WAITS => TRUE,
+        BINDS => TRUE
+    );
+
+    DBMS_OUTPUT.PUT_LINE('SQL Trace enabled for transaction 1.');
+END;
+
+END OF STMT
+EXEC #3185368238392:c=13071,e=30993,p=2,cr=194,cu=0,mis=1,r=1,dep=0,og=1,plh=0,tim=21949965799
+WAIT #3185368238392: nam='SQL*Net message to client' ela= 6 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=21949971091
+WAIT #3185368238392: nam='SQL*Net message from client' ela= 872 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=21949972011
+=====================
+PARSING IN CURSOR #3185368894144 len=728 dep=0 uid=108 oct=47 lid=108 tim=21949972205 hv=1359257245 ad='7ffb276a8420' sqlid='5yaurap8h97nx'
+declare
+    l_line varchar2(32767);
+    l_done number;
+    l_buffer varchar2(32767) := '';
+    l_lengthbuffer number := 0;
+    l_lengthline number := 0;
+begin 
+  loop 
+    dbms_output.get_line( l_line, l_done ); 
+    if (l_buffer is null) then 
+      l_lengthbuffer := 0; 
+    else 
+      l_lengthbuffer := length(l_buffer); 
+    end if; 
+    if (l_line is null) then 
+      l_lengthline := 0; 
+    else 
+      l_lengthline := length(l_line); 
+    end if; 
+  exit when l_lengthbuffer + l_lengthline > :maxbytes OR l_lengthbuffer + l_lengthline > 32767 OR l_done = 1; 
+  l_buffer := l_buffer || l_line || chr(10); 
+    end loop; 
+    :done := l_done; 
+    :buffer := l_buffer; 
+    :line := l_line; 
+end;
+END OF STMT
+PARSE #3185368894144:c=0,e=37,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,plh=0,tim=21949972204
+BINDS #3185368894144:
+
+ Bind#0
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=03 fl2=1000000 frm=01 csi=873 siz=48 off=0
+  kxsbbbfp=a6d35ba0  bln=22  avl=02  flg=05
+  value=1000
+ Bind#1
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=03 fl2=1400000 frm=01 csi=873 siz=0 off=24
+  kxsbbbfp=a6d35bb8  bln=22  avl=00  flg=01
+ Bind#2
+  oacdty=01 mxl=32767(32767) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=03 fl2=1400010 frm=01 csi=873 siz=32767 off=0
+  kxsbbbfp=a6d78000  bln=32767  avl=00  flg=05
+ Bind#3
+  oacdty=01 mxl=32767(32767) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=03 fl2=1400010 frm=01 csi=873 siz=32767 off=0
+  kxsbbbfp=aab47fa0  bln=32767  avl=00  flg=05
+WAIT #3185368894144: nam='SQL*Net message to client' ela= 25 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=21949974042
+EXEC #3185368894144:c=0,e=707,p=0,cr=0,cu=0,mis=0,r=1,dep=0,og=1,plh=0,tim=21949974082
+
+*** 2026-12-14T01:00:03.352127+02:00 (I_20252SEN346_KEVIN_PARK_DB(4))
+WAIT #3185368894144: nam='SQL*Net message from client' ela= 37227938 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=21987202080
+CLOSE #3185368894144:c=0,e=490,dep=0,type=3,tim=21987202760
+CLOSE #3185368238392:c=0,e=6,dep=0,type=0,tim=21987202813
+=====================
+PARSING IN CURSOR #3185368238392 len=91 dep=0 uid=108 oct=47 lid=108 tim=21987203009 hv=3642869320 ad='7ffb27c0afd0' sqlid='2ygnt73ck3jk8'
+begin
+dbms_utility.expand_sql_text
+( input_sql_text => :sql,
+output_sql_text => :x );
+end;
+
+END OF STMT
+PARSE #3185368238392:c=0,e=115,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,plh=0,tim=21987203009
+BINDS #3185368238392:
+
+ Bind#0
+  oacdty=01 mxl=32767(32767) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=03 fl2=1000010 frm=01 csi=873 siz=32767 off=0
+  kxsbbbfp=a6d78000  bln=32767  avl=133  flg=05
+  value="SELECT FINE_AMOUNT, TOTAL_PAID
+    INTO V_FINE_AMOUNT, V_TOTAL_PAID
+    FROM PARKING_TICKET
+    WHERE TICKET_NUMBER = V_TICKET_NUMBER"
+ Bind#1
+  oacdty=112 mxl=4000(4000) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=03 fl2=1400000 frm=01 csi=873 siz=4000 off=0
+  kxsbbbfp=93a74760  bln=4000  avl=00  flg=05
+=====================
+PARSING IN CURSOR #3185367976200 len=75 dep=1 uid=0 oct=3 lid=0 tim=21987205710 hv=3803139397 ad='7ffb27c06e10' sqlid='dcrvmtmjayma5'
+SELECT credential_type# FROM proxy_info$ WHERE client# = :1 AND proxy# = :2
+END OF STMT
+PARSE #3185367976200:c=0,e=1001,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=4,plh=0,tim=21987205710
+BINDS #3185367976200:
+
+ Bind#0
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=00 fl2=0000 frm=00 csi=00 siz=48 off=0
+  kxsbbbfp=93b33fa8  bln=22  avl=03  flg=05
+  value=108
+ Bind#1
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=00 fl2=0000 frm=00 csi=00 siz=0 off=24
+  kxsbbbfp=93b33fc0  bln=22  avl=03  flg=01
+  value=108
+EXEC #3185367976200:c=0,e=3869,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=4,plh=2336291866,tim=21987209737
+FETCH #3185367976200:c=0,e=2,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=2336291866,tim=21987209816
+STAT #3185367976200 id=1 cnt=0 pid=0 pos=1 obj=630 op='TABLE ACCESS BY INDEX ROWID PROXY_INFO$ (cr=0 pr=0 pw=0 str=1 time=4 us cost=0 size=39 card=1)'
+STAT #3185367976200 id=2 cnt=0 pid=1 pos=1 obj=631 op='INDEX UNIQUE SCAN I_PROXY_INFO$ (cr=0 pr=0 pw=0 str=0 time=0 us cost=0 size=0 card=1)'
+CLOSE #3185367976200:c=0,e=5,dep=1,type=0,tim=21987210483
+=====================
+PARSE ERROR #3185367976200:len=159 dep=1 uid=108 oct=3 lid=108 tim=21987211580 err=904
+/* SQL Analyze(146,0) */ SELECT FINE_AMOUNT, TOTAL_PAID
+    INTO V_FINE_AMOUNT, V_TOTAL_PAID
+    FROM PARKING_TICKET
+    WHERE TICKET_NUMBER = V_TICKET_NUMBER
+CLOSE #3185367976200:c=0,e=4,dep=1,type=0,tim=21987212019
+EXEC #3185368238392:c=0,e=9072,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,plh=0,tim=21987212206
+ERROR #3185368238392:err=24256 tim=21987212241
+WAIT #3185368238392: nam='SQL*Net break/reset to client' ela= 35 driver id=1413697536 break?=1 p3=0 obj#=-1 tim=21987212727
+WAIT #3185368238392: nam='SQL*Net break/reset to client' ela= 762 driver id=1413697536 break?=0 p3=0 obj#=-1 tim=21987213525
+WAIT #3185368238392: nam='SQL*Net message to client' ela= 5 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=21987213599
+
+*** 2026-12-14T01:00:04.850118+02:00 (I_20252SEN346_KEVIN_PARK_DB(4))
+WAIT #3185368238392: nam='SQL*Net message from client' ela= 1486189 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=21988699852
+CLOSE #3185368238392:c=0,e=45,dep=0,type=1,tim=21988700116
+=====================
+PARSING IN CURSOR #3185199627312 len=39 dep=0 uid=108 oct=47 lid=108 tim=21988701032 hv=3754213851 ad='7ffb276ac7e0' sqlid='d77x6f7gw9hfv'
+begin dbms_output.enable(1000000); end;
+END OF STMT
+PARSE #3185199627312:c=0,e=819,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,plh=0,tim=21988701032
+EXEC #3185199627312:c=0,e=182,p=0,cr=0,cu=0,mis=0,r=1,dep=0,og=1,plh=0,tim=21988701708
+WAIT #3185199627312: nam='SQL*Net message to client' ela= 7 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=21988701849
+WAIT #3185199627312: nam='SQL*Net message from client' ela= 30760 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=21988732689
+CLOSE #3185199627312:c=0,e=30,dep=0,type=1,tim=21988732888
+=====================
+PARSING IN CURSOR #3185367976200 len=535 dep=0 uid=108 oct=47 lid=108 tim=21988738377 hv=3783323614 ad='7ffb24176908' sqlid='2kqhs9zhs1vyy'
+DECLARE
+    V_TICKET_NUMBER NUMBER := 271253522;
+    V_FINE_AMOUNT NUMBER;
+    V_TOTAL_PAID NUMBER;
+    V_BALANCE NUMBER;
+BEGIN
+    SELECT FINE_AMOUNT, TOTAL_PAID
+    INTO V_FINE_AMOUNT, V_TOTAL_PAID
+    FROM PARKING_TICKET
+    WHERE TICKET_NUMBER = V_TICKET_NUMBER;
+
+    V_BALANCE := V_FINE_AMOUNT - V_TOTAL_PAID;
+
+    DBMS_OUTPUT.PUT_LINE('Ticket: ' || V_TICKET_NUMBER);
+    DBMS_OUTPUT.PUT_LINE('Fine: ' || V_FINE_AMOUNT);
+    DBMS_OUTPUT.PUT_LINE('Paid: ' || V_TOTAL_PAID);
+    DBMS_OUTPUT.PUT_LINE('Balance: ' || V_BALANCE);
+END;
+
+END OF STMT
+PARSE #3185367976200:c=0,e=5410,p=0,cr=0,cu=0,mis=1,r=0,dep=0,og=1,plh=0,tim=21988738376
+=====================
+PARSING IN CURSOR #3185367190104 len=77 dep=1 uid=108 oct=3 lid=108 tim=21988739889 hv=1077340985 ad='7ffb27523be0' sqlid='2ft2usj03dutt'
+SELECT FINE_AMOUNT, TOTAL_PAID FROM PARKING_TICKET WHERE TICKET_NUMBER = :B1 
+END OF STMT
+PARSE #3185367190104:c=0,e=819,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=1,plh=0,tim=21988739888
+=====================
+PARSING IN CURSOR #3185049165216 len=42 dep=2 uid=0 oct=3 lid=0 tim=21988743065 hv=844002283 ad='7ffb2773a6e0' sqlid='ftj9uawt4wwzb'
+select condition from cdef$ where rowid=:1
+END OF STMT
+PARSE #3185049165216:c=0,e=1550,p=0,cr=0,cu=0,mis=1,r=0,dep=2,og=4,plh=0,tim=21988743064
+BINDS #3185049165216:
+
+ Bind#0
+  oacdty=11 mxl=16(16) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=18 fl2=0001 frm=00 csi=00 siz=16 off=0
+  kxsbbbfp=93af1418  bln=16  avl=16  flg=05
+  value=00008AF8.0000.0001
+EXEC #3185049165216:c=8291,e=4362,p=0,cr=0,cu=0,mis=1,r=0,dep=2,og=4,plh=1884964958,tim=21988747775
+FETCH #3185049165216:c=77,e=76,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=21988747932
+STAT #3185049165216 id=1 cnt=1 pid=0 pos=1 obj=31 op='TABLE ACCESS BY USER ROWID CDEF$ (cr=1 pr=0 pw=0 str=1 time=67 us cost=1 size=15 card=1)'
+CLOSE #3185049165216:c=171,e=171,dep=2,type=0,tim=21988748165
+=====================
+PARSING IN CURSOR #3185049165216 len=42 dep=2 uid=0 oct=3 lid=0 tim=21988748348 hv=844002283 ad='7ffb2773a6e0' sqlid='ftj9uawt4wwzb'
+select condition from cdef$ where rowid=:1
+END OF STMT
+PARSE #3185049165216:c=61,e=62,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=21988748348
+BINDS #3185049165216:
+
+ Bind#0
+  oacdty=11 mxl=16(16) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=18 fl2=0001 frm=00 csi=00 siz=16 off=0
+  kxsbbbfp=93af1418  bln=16  avl=16  flg=05
+  value=00008AF8.0001.0001
+EXEC #3185049165216:c=246,e=245,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=21988748806
+FETCH #3185049165216:c=41,e=41,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=21988748899
+STAT #3185049165216 id=1 cnt=1 pid=0 pos=1 obj=31 op='TABLE ACCESS BY USER ROWID CDEF$ (cr=1 pr=0 pw=0 str=1 time=32 us cost=1 size=15 card=1)'
+CLOSE #3185049165216:c=170,e=170,dep=2,type=0,tim=21988749119
+BINDS #3185367190104:
+
+ Bind#0
+  oacdty=02 mxl=22(21) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=13 fl2=206001 frm=00 csi=00 siz=24 off=0
+  kxsbbbfp=94cd9fd8  bln=22  avl=06  flg=09
+  value=271253522
+EXEC #3185367190104:c=11614,e=10987,p=0,cr=4,cu=0,mis=1,r=0,dep=1,og=1,plh=1933967502,tim=21988751098
+FETCH #3185367190104:c=144,e=144,p=0,cr=3,cu=0,mis=0,r=1,dep=1,og=1,plh=1933967502,tim=21988751324
+STAT #3185367190104 id=1 cnt=1 pid=0 pos=1 obj=76771 op='TABLE ACCESS BY INDEX ROWID PARKING_TICKET (cr=3 pr=0 pw=0 str=1 time=146 us cost=2 size=14 card=1)'
+STAT #3185367190104 id=2 cnt=1 pid=1 pos=1 obj=76772 op='INDEX UNIQUE SCAN PK_PARKING_TICKET (cr=2 pr=0 pw=0 str=1 time=102 us cost=1 size=0 card=1)'
+CLOSE #3185367190104:c=2,e=3,dep=1,type=3,tim=21988751825
+EXEC #3185367976200:c=12593,e=13366,p=0,cr=7,cu=0,mis=0,r=1,dep=0,og=1,plh=0,tim=21988752077
+WAIT #3185367976200: nam='SQL*Net message to client' ela= 10 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=21988752192
+WAIT #3185367976200: nam='SQL*Net message from client' ela= 1111 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=21988753383
+PARSE #3185368894144:c=41,e=41,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,plh=0,tim=21988753563
+BINDS #3185368894144:
+
+ Bind#0
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=03 fl2=1000000 frm=01 csi=873 siz=48 off=0
+  kxsbbbfp=93a81e48  bln=22  avl=02  flg=05
+  value=1000
+ Bind#1
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=03 fl2=1400000 frm=01 csi=873 siz=0 off=24
+  kxsbbbfp=93a81e60  bln=22  avl=00  flg=01
+ Bind#2
+  oacdty=01 mxl=32767(32767) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=03 fl2=1400010 frm=01 csi=873 siz=32767 off=0
+  kxsbbbfp=a6d78000  bln=32767  avl=00  flg=05
+ Bind#3
+  oacdty=01 mxl=32767(32767) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=03 fl2=1400010 frm=01 csi=873 siz=32767 off=0
+  kxsbbbfp=aab47fa0  bln=32767  avl=00  flg=05
+WAIT #3185368894144: nam='SQL*Net message to client' ela= 6 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=21988754242
+EXEC #3185368894144:c=680,e=680,p=0,cr=0,cu=0,mis=0,r=1,dep=0,og=1,plh=0,tim=21988754303
+
+*** 2026-12-14T01:00:30.355188+02:00 (I_20252SEN346_KEVIN_PARK_DB(4))
+WAIT #3185368894144: nam='SQL*Net message from client' ela= 25450689 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=22014205090
+CLOSE #3185368894144:c=0,e=143,dep=0,type=3,tim=22014206401
+CLOSE #3185367976200:c=0,e=13,dep=0,type=0,tim=22014206504
+=====================
+PARSING IN CURSOR #3185367976200 len=119 dep=0 uid=108 oct=47 lid=108 tim=22014213739 hv=1709471321 ad='7ffb2751f4f0' sqlid='1y1z1txky8xkt'
+BEGIN
+    DBMS_SESSION.SESSION_TRACE_DISABLE;
+
+    DBMS_OUTPUT.PUT_LINE('SQL Trace disabled for transaction 1.');
+END;
+
+END OF STMT
+PARSE #3185367976200:c=0,e=5428,p=0,cr=0,cu=0,mis=1,r=0,dep=0,og=1,plh=0,tim=22014213738
+EXEC #3185367976200:c=0,e=804,p=0,cr=0,cu=0,mis=0,r=1,dep=0,og=1,plh=0,tim=22014214801
+
+*** 2026-12-14T01:02:30.493297+02:00 (I_20252SEN346_KEVIN_PARK_DB(4))
+=====================
+PARSING IN CURSOR #3185047438792 len=169 dep=0 uid=108 oct=47 lid=108 tim=22134342711 hv=2071274945 ad='7ffb20fe23f0' sqlid='gmf96wpxra9f1'
+BEGIN
+    DBMS_SESSION.SESSION_TRACE_ENABLE(
+        WAITS => TRUE,
+        BINDS => TRUE
+    );
+
+    DBMS_OUTPUT.PUT_LINE('SQL Trace enabled for transaction 2.');
+END;
+
+END OF STMT
+EXEC #3185047438792:c=0,e=965,p=0,cr=0,cu=0,mis=1,r=1,dep=0,og=1,plh=0,tim=22134342703
+WAIT #3185047438792: nam='SQL*Net message to client' ela= 7 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=22134343165
+WAIT #3185047438792: nam='SQL*Net message from client' ela= 1528 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=22134344760
+PARSE #3185368894144:c=0,e=60,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,plh=0,tim=22134344999
+BINDS #3185368894144:
+
+ Bind#0
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=03 fl2=1000000 frm=01 csi=873 siz=48 off=0
+  kxsbbbfp=93b43e60  bln=22  avl=02  flg=05
+  value=1000
+ Bind#1
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=03 fl2=1400000 frm=01 csi=873 siz=0 off=24
+  kxsbbbfp=93b43e78  bln=22  avl=00  flg=01
+ Bind#2
+  oacdty=01 mxl=32767(32767) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=03 fl2=1400010 frm=01 csi=873 siz=32767 off=0
+  kxsbbbfp=a6d78000  bln=32767  avl=00  flg=05
+ Bind#3
+  oacdty=01 mxl=32767(32767) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=03 fl2=1400010 frm=01 csi=873 siz=32767 off=0
+  kxsbbbfp=aab47fa0  bln=32767  avl=00  flg=05
+WAIT #3185368894144: nam='SQL*Net message to client' ela= 8 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=22134345709
+EXEC #3185368894144:c=0,e=678,p=0,cr=0,cu=0,mis=0,r=1,dep=0,og=1,plh=0,tim=22134345756
+
+*** 2026-12-14T01:02:50.088865+02:00 (I_20252SEN346_KEVIN_PARK_DB(4))
+WAIT #3185368894144: nam='SQL*Net message from client' ela= 19592783 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=22153938615
+CLOSE #3185368894144:c=0,e=31,dep=0,type=3,tim=22153938827
+CLOSE #3185047438792:c=0,e=5,dep=0,type=0,tim=22153938859
+PARSE #3185368238392:c=0,e=36,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,plh=0,tim=22153938957
+BINDS #3185368238392:
+
+ Bind#0
+  oacdty=01 mxl=32767(32767) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=03 fl2=1000010 frm=01 csi=873 siz=32767 off=0
+  kxsbbbfp=a6d78000  bln=32767  avl=345  flg=05
+  value="SELECT
+            A.AGENCY_CODE,
+            A.AGENCY_NAME,
+            COUNT(P.TICKET_NUMBER) AS TICKET_COUNT,
+            SUM(P.FINE_AMOUNT) AS TOTAL_FINES
+        FROM ISSUING_AGENCY A
+        LEFT JOIN PARKING_TICKET P
+            ON A.AGENCY_CODE = "...
+ Bind#1
+  oacdty=112 mxl=4000(4000) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=03 fl2=1400000 frm=01 csi=873 siz=4000 off=0
+  kxsbbbfp=9caf75c0  bln=4000  avl=00  flg=05
+=====================
+PARSING IN CURSOR #3185367976200 len=75 dep=1 uid=0 oct=3 lid=0 tim=22153939765 hv=3803139397 ad='7ffb27c06e10' sqlid='dcrvmtmjayma5'
+SELECT credential_type# FROM proxy_info$ WHERE client# = :1 AND proxy# = :2
+END OF STMT
+PARSE #3185367976200:c=0,e=86,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=2336291866,tim=22153939764
+BINDS #3185367976200:
+
+ Bind#0
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=00 fl2=0000 frm=00 csi=00 siz=48 off=0
+  kxsbbbfp=a6d35ba0  bln=22  avl=03  flg=05
+  value=108
+ Bind#1
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=00 fl2=0000 frm=00 csi=00 siz=0 off=24
+  kxsbbbfp=a6d35bb8  bln=22  avl=03  flg=01
+  value=108
+EXEC #3185367976200:c=0,e=373,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=2336291866,tim=22153940485
+FETCH #3185367976200:c=0,e=4,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=2336291866,tim=22153940583
+STAT #3185367976200 id=1 cnt=0 pid=0 pos=1 obj=630 op='TABLE ACCESS BY INDEX ROWID PROXY_INFO$ (cr=0 pr=0 pw=0 str=1 time=9 us cost=0 size=39 card=1)'
+STAT #3185367976200 id=2 cnt=0 pid=1 pos=1 obj=631 op='INDEX UNIQUE SCAN I_PROXY_INFO$ (cr=0 pr=0 pw=0 str=0 time=0 us cost=0 size=0 card=1)'
+CLOSE #3185367976200:c=0,e=6,dep=1,type=0,tim=22153941124
+=====================
+PARSE ERROR #3185367976200:len=371 dep=1 uid=108 oct=3 lid=108 tim=22153943348 err=10980
+/* SQL Analyze(146,0) */ SELECT
+            A.AGENCY_CODE,
+            A.AGENCY_NAME,
+            COUNT(P.TICKET_NUMBER) AS TICKET_COUNT,
+            SUM(P.FINE_AMOUNT) AS TOTAL_FINES
+        FROM ISSUING_AGENCY A
+        LEFT JOIN PARKING_TICKET P
+            ON A.AGENCY_CODE = P.AGENCY_CODE
+        GROUP BY A.AGENCY_CODE, A.AGENCY_NAME
+        ORDER BY A.AGENCY_CODE
+CLOSE #3185367976200:c=0,e=4,dep=1,type=0,tim=22153943660
+WAIT #3185368238392: nam='SQL*Net message to client' ela= 11 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=22153944429
+EXEC #3185368238392:c=0,e=5491,p=0,cr=0,cu=0,mis=0,r=1,dep=0,og=1,plh=0,tim=22153944492
+WAIT #3185368238392: nam='SQL*Net message from client' ela= 445 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=22153945013
+LOBPGSIZE: type=TEMPORARY LOB,bytes=32600,c=0,e=13,p=0,cr=0,cu=0,tim=22153945811
+WAIT #0: nam='SQL*Net message to client' ela= 7 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=22153946621
+WAIT #0: nam='SQL*Net message from client' ela= 348 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=22153947018
+WAIT #0: nam='SQL*Net message to client' ela= 4 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=22153947189
+LOBREAD: type=TEMPORARY LOB,bytes=610,c=0,e=74,p=0,cr=0,cu=0,tim=22153947245
+
+*** 2026-12-14T01:02:50.994503+02:00 (I_20252SEN346_KEVIN_PARK_DB(4))
+WAIT #0: nam='SQL*Net message from client' ela= 896210 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=22154843699
+CLOSE #3185368238392:c=0,e=25,dep=0,type=3,tim=22154843951
+=====================
+PARSING IN CURSOR #3185047438792 len=747 dep=0 uid=108 oct=47 lid=108 tim=22154855624 hv=1704465451 ad='7ffb2415b438' sqlid='98qkmjxkth51b'
+DECLARE
+    V_AGENCY_COUNT NUMBER := 0;
+BEGIN
+    FOR R IN (
+        SELECT
+            A.AGENCY_CODE,
+            A.AGENCY_NAME,
+            COUNT(P.TICKET_NUMBER) AS TICKET_COUNT,
+            SUM(P.FINE_AMOUNT) AS TOTAL_FINES
+        FROM ISSUING_AGENCY A
+        LEFT JOIN PARKING_TICKET P
+            ON A.AGENCY_CODE = P.AGENCY_CODE
+        GROUP BY A.AGENCY_CODE, A.AGENCY_NAME
+        ORDER BY A.AGENCY_CODE
+    )
+    LOOP
+        V_AGENCY_COUNT := V_AGENCY_COUNT + 1;
+
+        DBMS_OUTPUT.PUT_LINE(
+            R.AGENCY_NAME ||
+            ' | Tickets: ' || R.TICKET_COUNT ||
+            ' | Fines: ' || NVL(R.TOTAL_FINES, 0)
+        );
+    END LOOP;
+
+    DBMS_OUTPUT.PUT_LINE(
+        'Agencies processed: ' || V_AGENCY_COUNT
+    );
+END;
+
+END OF STMT
+PARSE #3185047438792:c=0,e=11605,p=0,cr=0,cu=0,mis=1,r=0,dep=0,og=1,plh=0,tim=22154855622
+=====================
+PARSING IN CURSOR #3185433012624 len=42 dep=2 uid=0 oct=3 lid=0 tim=22154860421 hv=844002283 ad='7ffb2773a6e0' sqlid='ftj9uawt4wwzb'
+select condition from cdef$ where rowid=:1
+END OF STMT
+PARSE #3185433012624:c=0,e=61,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=22154860420
+BINDS #3185433012624:
+
+ Bind#0
+  oacdty=11 mxl=16(16) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=18 fl2=0001 frm=00 csi=00 siz=16 off=0
+  kxsbbbfp=9caf8550  bln=16  avl=16  flg=05
+  value=00008AF8.0000.0001
+EXEC #3185433012624:c=0,e=243,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=22154860927
+FETCH #3185433012624:c=0,e=41,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=22154861016
+STAT #3185433012624 id=1 cnt=1 pid=0 pos=1 obj=31 op='TABLE ACCESS BY USER ROWID CDEF$ (cr=1 pr=0 pw=0 str=1 time=33 us cost=1 size=15 card=1)'
+CLOSE #3185433012624:c=0,e=170,dep=2,type=1,tim=22154861257
+PARSE #3185433012624:c=0,e=43,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=22154866510
+BINDS #3185433012624:
+
+ Bind#0
+  oacdty=11 mxl=16(16) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=18 fl2=0001 frm=00 csi=00 siz=16 off=0
+  kxsbbbfp=9caf8550  bln=16  avl=16  flg=05
+  value=00008AF8.0000.0001
+EXEC #3185433012624:c=0,e=229,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=22154866878
+FETCH #3185433012624:c=0,e=28,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=22154866961
+CLOSE #3185433012624:c=0,e=31,dep=2,type=3,tim=22154867045
+WAIT #3185047975984: nam='PGA memory operation' ela= 25 p1=65536 p2=1 p3=0 obj#=-1 tim=22154870512
+WAIT #3185047975984: nam='PGA memory operation' ela= 17 p1=65536 p2=1 p3=0 obj#=-1 tim=22154871343
+PARSE #3185433012624:c=26,e=27,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=22154871655
+BINDS #3185433012624:
+
+ Bind#0
+  oacdty=11 mxl=16(16) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=18 fl2=0001 frm=00 csi=00 siz=16 off=0
+  kxsbbbfp=9caf8550  bln=16  avl=16  flg=05
+  value=00008AF8.0000.0001
+EXEC #3185433012624:c=205,e=205,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=22154871936
+FETCH #3185433012624:c=33,e=33,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=22154872013
+CLOSE #3185433012624:c=18,e=19,dep=2,type=3,tim=22154872283
+WAIT #3185047975984: nam='PGA memory operation' ela= 23 p1=65536 p2=1 p3=0 obj#=-1 tim=22154873954
+WAIT #3185368701288: nam='PGA memory operation' ela= 29 p1=65536 p2=1 p3=0 obj#=-1 tim=22154876295
+WAIT #3185368701288: nam='PGA memory operation' ela= 20 p1=65536 p2=1 p3=0 obj#=-1 tim=22154878230
+=====================
+PARSING IN CURSOR #3185368701288 len=280 dep=2 uid=0 oct=3 lid=0 tim=22154879030 hv=1206160403 ad='7ffb2d379370' sqlid='5ty7pv13y930m'
+select count(*) from sys.col_group_usage$  where obj# = :1 and cols = :2 and trunc(sysdate) = trunc(timestamp) and bitand(flags, :3) = :3 and (cols_range is null and length(:4) = 0 or cols_range is not null and cols_range = dbms_auto_index_internal.merge_cols_str(cols_range, :4))
+END OF STMT
+PARSE #3185368701288:c=4009,e=4008,p=0,cr=0,cu=0,mis=1,r=0,dep=2,og=4,plh=0,tim=22154879029
+WAIT #3185368701288: nam='PGA memory operation' ela= 23 p1=65536 p2=1 p3=0 obj#=-1 tim=22154882115
+WAIT #3185368701288: nam='PGA memory operation' ela= 25 p1=65536 p2=1 p3=0 obj#=-1 tim=22154883149
+WAIT #3185368701288: nam='PGA memory operation' ela= 47 p1=65536 p2=1 p3=0 obj#=-1 tim=22154883724
+WAIT #3185368701288: nam='PGA memory operation' ela= 19 p1=65536 p2=1 p3=0 obj#=-1 tim=22154884453
+=====================
+PARSING IN CURSOR #3185368699896 len=309 dep=3 uid=0 oct=3 lid=0 tim=22154888986 hv=4216473919 ad='7ffb3c245200' sqlid='2syvqzbxp4k9z'
+select u.name, o.name, a.interface_version#, o.obj#      from association$ a, user$ u, obj$ o                     where a.obj# = :1                                          and a.property = :2                                      and a.statstype# = o.obj#                                and u.user# = o.owner#
+END OF STMT
+PARSE #3185368699896:c=0,e=2656,p=0,cr=0,cu=0,mis=1,r=0,dep=3,og=4,plh=0,tim=22154888985
+WAIT #3185368699896: nam='PGA memory operation' ela= 40 p1=65536 p2=1 p3=0 obj#=-1 tim=22154891192
+WAIT #3185368699896: nam='PGA memory operation' ela= 40 p1=65536 p2=1 p3=0 obj#=-1 tim=22154895274
+WAIT #3185368699896: nam='PGA memory operation' ela= 53 p1=65536 p2=1 p3=0 obj#=-1 tim=22154896353
+WAIT #3185368699896: nam='PGA memory operation' ela= 37 p1=65536 p2=1 p3=0 obj#=-1 tim=22154898074
+WAIT #3185368699896: nam='PGA memory operation' ela= 20 p1=131072 p2=1 p3=0 obj#=-1 tim=22154898745
+BINDS #3185368699896:
+
+ Bind#0
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=08 fl2=1000001 frm=00 csi=00 siz=24 off=0
+  kxsbbbfp=9caf8548  bln=22  avl=04  flg=05
+  value=15923
+ Bind#1
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=08 fl2=1000001 frm=00 csi=00 siz=24 off=0
+  kxsbbbfp=9caf8510  bln=24  avl=02  flg=05
+  value=3
+EXEC #3185368699896:c=0,e=10930,p=0,cr=0,cu=0,mis=1,r=0,dep=3,og=4,plh=3866663607,tim=22154900212
+FETCH #3185368699896:c=0,e=683,p=0,cr=1,cu=0,mis=0,r=0,dep=3,og=4,plh=3866663607,tim=22154900988
+STAT #3185368699896 id=1 cnt=0 pid=0 pos=1 obj=0 op='HASH JOIN  (cr=1 pr=0 pw=0 str=1 time=791 us cost=2 size=113 card=1)'
+STAT #3185368699896 id=2 cnt=0 pid=1 pos=1 obj=0 op='NESTED LOOPS  (cr=1 pr=0 pw=0 str=1 time=764 us cost=2 size=113 card=1)'
+STAT #3185368699896 id=3 cnt=0 pid=2 pos=1 obj=0 op='STATISTICS COLLECTOR  (cr=1 pr=0 pw=0 str=1 time=761 us)'
+STAT #3185368699896 id=4 cnt=0 pid=3 pos=1 obj=0 op='HASH JOIN  (cr=1 pr=0 pw=0 str=1 time=745 us cost=1 size=95 card=1)'
+STAT #3185368699896 id=5 cnt=0 pid=4 pos=1 obj=0 op='NESTED LOOPS  (cr=1 pr=0 pw=0 str=1 time=736 us cost=1 size=95 card=1)'
+STAT #3185368699896 id=6 cnt=0 pid=5 pos=1 obj=0 op='STATISTICS COLLECTOR  (cr=1 pr=0 pw=0 str=1 time=733 us)'
+STAT #3185368699896 id=7 cnt=0 pid=6 pos=1 obj=671 op='TABLE ACCESS BY INDEX ROWID BATCHED ASSOCIATION$ (cr=1 pr=0 pw=0 str=1 time=30 us cost=0 size=52 card=1)'
+STAT #3185368699896 id=8 cnt=0 pid=7 pos=1 obj=672 op='INDEX RANGE SCAN ASSOC1 (cr=1 pr=0 pw=0 str=1 time=25 us cost=0 size=0 card=1)'
+STAT #3185368699896 id=9 cnt=0 pid=5 pos=2 obj=18 op='TABLE ACCESS BY INDEX ROWID BATCHED OBJ$ (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=43 card=1)'
+STAT #3185368699896 id=10 cnt=0 pid=9 pos=1 obj=36 op='INDEX RANGE SCAN I_OBJ1 (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=0 card=1)'
+STAT #3185368699896 id=11 cnt=0 pid=4 pos=2 obj=18 op='TABLE ACCESS FULL OBJ$ (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=43 card=1)'
+STAT #3185368699896 id=12 cnt=0 pid=2 pos=2 obj=22 op='TABLE ACCESS CLUSTER USER$ (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=18 card=1)'
+STAT #3185368699896 id=13 cnt=0 pid=12 pos=1 obj=11 op='INDEX UNIQUE SCAN I_USER# (cr=0 pr=0 pw=0 str=0 time=0 us cost=0 size=0 card=1)'
+STAT #3185368699896 id=14 cnt=0 pid=1 pos=2 obj=22 op='TABLE ACCESS FULL USER$ (cr=0 pr=0 pw=0 str=0 time=0 us cost=1 size=18 card=1)'
+CLOSE #3185368699896:c=0,e=12,dep=3,type=0,tim=22154903492
+=====================
+PARSING IN CURSOR #3185368699896 len=192 dep=3 uid=0 oct=3 lid=0 tim=22154904406 hv=3136611056 ad='7ffb3c221d30' sqlid='2xyb5d6xg9srh'
+select a.default_cpu_cost, a.default_io_cost             from association$ a                                      where a.obj# = :1                                          and a.property = :2
+END OF STMT
+PARSE #3185368699896:c=0,e=572,p=0,cr=0,cu=0,mis=1,r=0,dep=3,og=4,plh=0,tim=22154904406
+BINDS #3185368699896:
+
+ Bind#0
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=08 fl2=1000001 frm=00 csi=00 siz=24 off=0
+  kxsbbbfp=9caf8548  bln=22  avl=04  flg=05
+  value=15923
+ Bind#1
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=08 fl2=1000001 frm=00 csi=00 siz=24 off=0
+  kxsbbbfp=9caf8510  bln=24  avl=02  flg=05
+  value=3
+EXEC #3185368699896:c=0,e=1401,p=0,cr=0,cu=0,mis=1,r=0,dep=3,og=4,plh=2664560884,tim=22154906023
+FETCH #3185368699896:c=0,e=11,p=0,cr=1,cu=0,mis=0,r=0,dep=3,og=4,plh=2664560884,tim=22154906081
+STAT #3185368699896 id=1 cnt=0 pid=0 pos=1 obj=671 op='TABLE ACCESS BY INDEX ROWID BATCHED ASSOCIATION$ (cr=1 pr=0 pw=0 str=1 time=16 us cost=0 size=52 card=1)'
+STAT #3185368699896 id=2 cnt=0 pid=1 pos=1 obj=672 op='INDEX RANGE SCAN ASSOC1 (cr=1 pr=0 pw=0 str=1 time=12 us cost=0 size=0 card=1)'
+CLOSE #3185368699896:c=0,e=7,dep=3,type=0,tim=22154906329
+BINDS #3185368701288:
+
+ Bind#0
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=00 fl2=1000001 frm=00 csi=00 siz=80 off=0
+  kxsbbbfp=9caf8510  bln=22  avl=04  flg=05
+  value=76759
+ Bind#1
+  oacdty=01 mxl=32(03) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=10 fl2=0001 frm=01 csi=873 siz=0 off=24
+  kxsbbbfp=9caf8528  bln=32  avl=03  flg=01
+  value="1,2"
+ Bind#2
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=00 fl2=1000001 frm=00 csi=00 siz=0 off=56
+  kxsbbbfp=9caf8548  bln=22  avl=03  flg=01
+  value=132
+ Bind#3
+  No oacdef for this bind.
+ Bind#4
+  oacdty=01 mxl=32(00) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=10 fl2=0001 frm=01 csi=873 siz=32 off=0
+  kxsbbbfp=9caf84d0  bln=32  avl=00  flg=05
+ Bind#5
+  No oacdef for this bind.
+EXEC #3185368701288:c=0,e=28228,p=0,cr=2,cu=0,mis=1,r=0,dep=2,og=4,plh=1347681019,tim=22154907536
+FETCH #3185368701288:c=0,e=43,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=4,plh=1347681019,tim=22154907683
+STAT #3185368701288 id=1 cnt=1 pid=0 pos=1 obj=0 op='SORT AGGREGATE (cr=1 pr=0 pw=0 str=1 time=78 us)'
+STAT #3185368701288 id=2 cnt=0 pid=1 pos=1 obj=690 op='TABLE ACCESS BY INDEX ROWID COL_GROUP_USAGE$ (cr=1 pr=0 pw=0 str=1 time=39 us cost=1 size=22 card=1)'
+STAT #3185368701288 id=3 cnt=0 pid=2 pos=1 obj=691 op='INDEX UNIQUE SCAN PK_COL_GROUP_USAGE$ (cr=1 pr=0 pw=0 str=1 time=35 us cost=0 size=0 card=1)'
+CLOSE #3185368701288:c=0,e=3,dep=2,type=3,tim=22154908016
+=====================
+PARSING IN CURSOR #3185049165936 len=380 dep=2 uid=0 oct=189 lid=0 tim=22154909191 hv=504482607 ad='7ffb2d373e80' sqlid='gwj42q4g13ktg'
+merge into sys.col_group_usage$ d using (select :1 obj#, :2 cols from dual) s on (d.obj# = s.obj# and d.cols = s.cols) when matched then update set d.timestamp = :3, d.flags = d.flags + :4 - bitand(d.flags, :4), d.cols_range = dbms_auto_index_internal.merge_cols_str(d.cols_range, :5) when not matched then insert (obj#, cols, timestamp, flags, cols_range) values (:1,:2,:3,:4,:5)
+END OF STMT
+PARSE #3185049165936:c=0,e=1103,p=0,cr=0,cu=0,mis=1,r=0,dep=2,og=4,plh=0,tim=22154909191
+BINDS #3185049165936:
+
+ Bind#0
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=00 fl2=1000001 frm=00 csi=00 siz=24 off=0
+  kxsbbbfp=aaad2bd8  bln=22  avl=04  flg=05
+  value=76759
+ Bind#1
+  oacdty=01 mxl=32(03) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=10 fl2=0001 frm=01 csi=873 siz=32 off=0
+  kxsbbbfp=bffefbd0  bln=32  avl=03  flg=09
+  value="1,2"
+ Bind#2
+  oacdty=12 mxl=07(07) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=10 fl2=0001 frm=00 csi=00 siz=8 off=0
+  kxsbbbfp=bffefb60  bln=07  avl=07  flg=09
+  value="12/14/2026 1:2:51"
+ Bind#3
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=00 fl2=1000001 frm=00 csi=00 siz=24 off=0
+  kxsbbbfp=aaad2ba0  bln=22  avl=03  flg=05
+  value=132
+ Bind#4
+  No oacdef for this bind.
+ Bind#5
+  oacdty=01 mxl=32(00) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=10 fl2=0001 frm=01 csi=873 siz=32 off=0
+  kxsbbbfp=00000000  bln=32  avl=00  flg=09
+ Bind#6
+  No oacdef for this bind.
+ Bind#7
+  No oacdef for this bind.
+ Bind#8
+  No oacdef for this bind.
+ Bind#9
+  No oacdef for this bind.
+ Bind#10
+  No oacdef for this bind.
+EXEC #3185049165936:c=0,e=6053,p=0,cr=2,cu=4,mis=1,r=1,dep=2,og=4,plh=2584145072,tim=22154915429
+STAT #3185049165936 id=1 cnt=0 pid=0 pos=1 obj=0 op='MERGE  COL_GROUP_USAGE$ (cr=2 pr=0 pw=0 str=1 time=1723 us)'
+STAT #3185049165936 id=2 cnt=1 pid=1 pos=1 obj=0 op='VIEW  (cr=1 pr=0 pw=0 str=1 time=51 us)'
+STAT #3185049165936 id=3 cnt=1 pid=2 pos=1 obj=0 op='NESTED LOOPS OUTER (cr=1 pr=0 pw=0 str=1 time=48 us cost=3 size=22 card=1)'
+STAT #3185049165936 id=4 cnt=1 pid=3 pos=1 obj=0 op='FAST DUAL  (cr=0 pr=0 pw=0 str=1 time=3 us cost=2 size=0 card=1)'
+STAT #3185049165936 id=5 cnt=0 pid=3 pos=2 obj=690 op='TABLE ACCESS BY INDEX ROWID COL_GROUP_USAGE$ (cr=1 pr=0 pw=0 str=1 time=41 us cost=1 size=22 card=1)'
+STAT #3185049165936 id=6 cnt=0 pid=5 pos=1 obj=691 op='INDEX UNIQUE SCAN PK_COL_GROUP_USAGE$ (cr=1 pr=0 pw=0 str=1 time=19 us cost=0 size=0 card=1)'
+CLOSE #3185049165936:c=0,e=5,dep=2,type=3,tim=22154916839
+=====================
+PARSING IN CURSOR #3185047975984 len=254 dep=1 uid=108 oct=3 lid=108 tim=22154918045 hv=441714936 ad='7ffb20fe7440' sqlid='5d29q98d5827s'
+SELECT A.AGENCY_CODE, A.AGENCY_NAME, COUNT(P.TICKET_NUMBER) AS TICKET_COUNT, SUM(P.FINE_AMOUNT) AS TOTAL_FINES FROM ISSUING_AGENCY A LEFT JOIN PARKING_TICKET P ON A.AGENCY_CODE = P.AGENCY_CODE GROUP BY A.AGENCY_CODE, A.AGENCY_NAME ORDER BY A.AGENCY_CODE 
+END OF STMT
+PARSE #3185047975984:c=17815,e=62076,p=0,cr=11,cu=5,mis=1,r=0,dep=1,og=1,plh=1157808662,tim=22154918045
+EXEC #3185047975984:c=0,e=68,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=1,plh=1157808662,tim=22154918276
+FETCH #3185047975984:c=12857,e=49141,p=0,cr=1006,cu=0,mis=0,r=29,dep=1,og=1,plh=1157808662,tim=22154967469
+STAT #3185047975984 id=1 cnt=29 pid=0 pos=1 obj=0 op='MERGE JOIN OUTER (cr=1006 pr=0 pw=0 str=1 time=49484 us cost=283 size=1711 card=29)'
+STAT #3185047975984 id=2 cnt=29 pid=1 pos=1 obj=76759 op='TABLE ACCESS BY INDEX ROWID ISSUING_AGENCY (cr=2 pr=0 pw=0 str=1 time=1311 us cost=2 size=870 card=29)'
+STAT #3185047975984 id=3 cnt=29 pid=2 pos=1 obj=76760 op='INDEX FULL SCAN PK_ISSUING_AGENCY (cr=1 pr=0 pw=0 str=1 time=146 us cost=1 size=0 card=29)'
+STAT #3185047975984 id=4 cnt=29 pid=1 pos=2 obj=0 op='SORT JOIN (cr=1004 pr=0 pw=0 str=29 time=48011 us cost=281 size=841 card=29)'
+STAT #3185047975984 id=5 cnt=29 pid=4 pos=1 obj=0 op='VIEW  VW_GBC_5 (cr=1004 pr=0 pw=0 str=1 time=47568 us cost=280 size=841 card=29)'
+STAT #3185047975984 id=6 cnt=29 pid=5 pos=1 obj=0 op='HASH GROUP BY (cr=1004 pr=0 pw=0 str=1 time=47546 us cost=280 size=203 card=29)'
+STAT #3185047975984 id=7 cnt=89078 pid=6 pos=1 obj=76771 op='TABLE ACCESS FULL PARKING_TICKET (cr=1004 pr=0 pw=0 str=1 time=30734 us cost=275 size=623546 card=89078)'
+CLOSE #3185047975984:c=2,e=2,dep=1,type=3,tim=22154969182
+EXEC #3185047438792:c=32455,e=113381,p=0,cr=1017,cu=5,mis=0,r=1,dep=0,og=1,plh=0,tim=22154969253
+WAIT #3185047438792: nam='SQL*Net message to client' ela= 8 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=22154969341
+WAIT #3185047438792: nam='SQL*Net message from client' ela= 1027 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=22154970431
+PARSE #3185368894144:c=43,e=43,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,plh=0,tim=22154970613
+BINDS #3185368894144:
+
+ Bind#0
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=03 fl2=1000000 frm=01 csi=873 siz=48 off=0
+  kxsbbbfp=9caf8530  bln=22  avl=02  flg=05
+  value=1000
+ Bind#1
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=03 fl2=1400000 frm=01 csi=873 siz=0 off=24
+  kxsbbbfp=9caf8548  bln=22  avl=00  flg=01
+ Bind#2
+  oacdty=01 mxl=32767(32767) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=03 fl2=1400010 frm=01 csi=873 siz=32767 off=0
+  kxsbbbfp=a6d78000  bln=32767  avl=00  flg=05
+ Bind#3
+  oacdty=01 mxl=32767(32767) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=03 fl2=1400010 frm=01 csi=873 siz=32767 off=0
+  kxsbbbfp=aab47fa0  bln=32767  avl=00  flg=05
+WAIT #3185368894144: nam='SQL*Net message to client' ela= 5 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=22154971281
+EXEC #3185368894144:c=644,e=645,p=0,cr=0,cu=0,mis=0,r=1,dep=0,og=1,plh=0,tim=22154971322
+WAIT #3185368894144: nam='SQL*Net message from client' ela= 2157 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=22154973547
+BINDS #3185368894144:
+
+ Bind#0
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=03 fl2=1000000 frm=01 csi=873 siz=48 off=0
+  kxsbbbfp=9caf8530  bln=22  avl=02  flg=05
+  value=1000
+ Bind#1
+  oacdty=02 mxl=22(22) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=03 fl2=1400000 frm=01 csi=873 siz=0 off=24
+  kxsbbbfp=9caf8548  bln=22  avl=00  flg=01
+ Bind#2
+  oacdty=01 mxl=32767(32767) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=03 fl2=1400010 frm=01 csi=873 siz=32767 off=0
+  kxsbbbfp=a6d78000  bln=32767  avl=00  flg=05
+ Bind#3
+  oacdty=01 mxl=32767(32767) mxlc=00 mal=00 scl=00 pre=00
+  oacflg=03 fl2=1400010 frm=01 csi=873 siz=32767 off=0
+  kxsbbbfp=aab47fa0  bln=32767  avl=00  flg=05
+WAIT #3185368894144: nam='SQL*Net message to client' ela= 3 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=22154974106
+EXEC #3185368894144:c=476,e=476,p=0,cr=0,cu=0,mis=0,r=1,dep=0,og=1,plh=0,tim=22154974142
+
+*** 2026-12-14T01:04:11.302813+02:00 (I_20252SEN346_KEVIN_PARK_DB(4))
+WAIT #3185368894144: nam='SQL*Net message from client' ela= 80177904 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=22235152113
+CLOSE #3185368894144:c=0,e=37,dep=0,type=3,tim=22235152377
+CLOSE #3185047438792:c=0,e=12,dep=0,type=0,tim=22235152423
+WAIT #0: nam='SQL*Net message to client' ela= 5 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=22235152711
+WAIT #0: nam='SQL*Net message from client' ela= 54444 driver id=1413697536 #bytes=1 p3=0 obj#=-1 tim=22235207188
+=====================
+PARSING IN CURSOR #3185047438792 len=119 dep=0 uid=108 oct=47 lid=108 tim=22235212953 hv=3606944133 ad='7ffb241639e8' sqlid='5jmx6xbbgv6c5'
+BEGIN
+    DBMS_SESSION.SESSION_TRACE_DISABLE;
+
+    DBMS_OUTPUT.PUT_LINE('SQL Trace disabled for transaction 2.');
+END;
+
+END OF STMT
+PARSE #3185047438792:c=0,e=5590,p=0,cr=0,cu=0,mis=1,r=0,dep=0,og=1,plh=0,tim=22235212952
+EXEC #3185047438792:c=15068,e=3772,p=0,cr=0,cu=0,mis=0,r=1,dep=0,og=1,plh=0,tim=22235217305
