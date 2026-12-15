@@ -11,7 +11,7 @@
 
 ## 1. Project overview
 
-This academic project organizes and analyzes public parking-violation records using Oracle Database 21c and PL/SQL. It provides a normalized data model, data validation, analytical queries, database-side procedures/functions, policy triggers, audit logging and a Power BI interactive analytics dashboard (live connection still to be demonstrated).
+This academic project organizes and analyzes public parking-violation records using Oracle Database 21c and PL/SQL. It provides a normalized data model, data validation, analytical queries, database-side procedures/functions, policy triggers, audit logging and a Power BI interactive analytics dashboard connected to the project's Oracle PDB for the academic demonstration.
 
 **Scope limitation:** This is an academic analytics and fine-monitoring prototype. It is not an official government ticketing/adjudication service and does not process real payments. The source `TOTAL_PAID` field is a summary value, not a complete payment transaction ledger.
 
@@ -86,7 +86,7 @@ The PDB, administrator, tablespaces, quotas and CDB ARCHIVELOG mode were configu
 - [Referential-action tests](database/tests/02_test_referential_actions.sql)
 - [Data validation queries](database/tests/03_phase4_data_validation.sql)
 
-**Status: partially complete.** The table-creation script was previously run in the project PDB, according to the project work history. The CSV staging import, normalized load, constraint/delete-rule tests, index/view creation and validation evidence must be verified in Oracle. Do not rerun the table-creation script against the existing schema.
+**Status: implemented and verified in the user's project PDB.** The staging table contained 89,078 records; the normalized load populated `PARKING_TICKET` (89,078), `TICKET_PENALTY` (445,390), `LOCATION` (11,923), `ISSUING_AGENCY` (29), `VIOLATION` (122), `VIOLATION_TYPE` (4) and `DISPOSITION` (29). The two Power BI reporting views were also created and verified. Do not rerun the table-creation script against the existing schema.
 
 ### Phase V — PL/SQL Development
 - [Design answers, object inventory and installation order](plsql/README.md)
@@ -114,7 +114,7 @@ Five analytics queries using DENSE_RANK, RANK, SUM OVER, AVG OVER and LAG were e
 - [Phase VI report draft](docs/phase6_report.md)
 - [Trace/TKPROF evidence folder](trace/)
 
-The implementation is designed to deny protected-table DML on weekdays and on dates stored in HOLIDAYS, while preserving allowed/denied audit records in an autonomous transaction. **Status: scripts prepared; compilation, live tests, two SQL Trace/TKPROF comparisons and screenshots are pending.** Add only verified public holidays to HOLIDAYS.
+The implementation denies protected-table DML on weekdays and on dates stored in HOLIDAYS, while preserving allowed/denied audit records in an autonomous transaction. The seven triggers were compiled and verified ENABLED; a weekday UPDATE was rejected with ORA-20104 and audited; both ALLOWED and DENIED records were observed. SQL injection-shaped numeric input was rejected. Two transactions were analyzed with TKPROF, but both came from one trace file. Outstanding demonstrations: a successful live weekend DML, a separate non-DBA user's direct-DML denial, and independent trace files if explicitly required. See the [Phase VI report](docs/phase6_report.pdf) and [test matrix](tests/phase6_test_results.md).
 
 ### Phase VII — Documentation, Innovation and Presentation
 - [Phase VII checklist](docs/phase7/README.md)
@@ -124,7 +124,7 @@ The implementation is designed to deny protected-table DML on weekdays and on da
 - [Pipeline export instructions](docs/pipeline/README.md)
 - [Final presentation outline (10 slides maximum)](docs/presentation/final_presentation_outline.md)
 
-**Status: documentation outline prepared.** The Power BI dashboard must still be connected to the user's PDB and demonstrated live. Export the pipeline as `docs/pipeline/data_pipeline.png`, create the final PPTX, add genuine screenshots and rehearse the live defence. The existing `project_presentation.pptx` is the earlier project presentation, not the final Phase VII deck.
+**Status: Power BI innovation and core documentation implemented.** The four-page Power BI report is saved at [Parking_Violations_Analytics_Dashboard.pbix](innovation/Parking_Violations_Analytics_Dashboard.pbix); the user confirmed a successful manual refresh. Four authentic report-page screenshots are stored in `screenshots/phase7/`. The pipeline diagram is available as [PNG](docs/pipeline/data_pipeline.png), [SVG](docs/pipeline/data_pipeline.svg) and [editable Mermaid](docs/pipeline/data_pipeline.mmd). The remaining major deliverable is the final maximum-10-slide presentation, followed by email submission and live-demo rehearsal. The existing `project_presentation.pptx` is the earlier project presentation, not the final Phase VII deck.
 
 ## 5. How to run the project
 
@@ -140,7 +140,7 @@ The implementation is designed to deny protected-table DML on weekdays and on da
 8. Phase V objects have been compiled and several tests executed in the user's existing PDB. Review `plsql/README.md` and `tests/phase5_test_results.md` before rerunning tests; run the bulk cursor separately and capture its output.
 9. Run Phase VI scripts in dependency order: tables → function → audit writer → enforcement procedure → simple triggers → compound trigger → approved role/grants. Insert only verified holiday dates.
 10. Run all test scripts, record expected versus actual results, and save screenshots showing the PDB name.
-11. Connect Power BI to the project PDB using a dedicated least-privilege reporting account; create the actual PBIX report, complete the final presentation and live demonstration.
+11. Open `innovation/Parking_Violations_Analytics_Dashboard.pbix`. The completed academic demonstration used `KEVIN_ADMIN`; for production or a separate demonstration account, prefer a dedicated read-only reporting user. Refresh and verify the Oracle source before presenting. Complete the final presentation and live demonstration.
 
 Never commit database passwords, wallet files, connection secrets or personal credentials. Use local credential storage and placeholders in documentation.
 
@@ -157,6 +157,7 @@ Never commit database passwords, wallet files, connection secrets or personal cr
 - `queries/`, `tests/`, `trace/` — audit, test and performance evidence
 - `innovation/` — dashboard connection and run instructions
 - `docs/pipeline/`, `docs/presentation/` — Phase VII diagram and presentation
+- `screenshots/phase7/` — four authentic Power BI report-page screenshots
 - `screenshots/` — authentic evidence with the project PDB visible
 
 ## 7. Challenges and future work
