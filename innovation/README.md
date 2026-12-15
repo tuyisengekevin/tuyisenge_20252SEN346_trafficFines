@@ -113,21 +113,19 @@ The separate daily trend query is available in [powerbi_dashboard_queries.sql](p
 - Phase VI database triggers remain the enforcement layer. Power BI must not be used to bypass database policy.
 - Avoid exposing ticket identifiers or other unnecessary sensitive data in public visuals.
 
-## Evidence still to capture
+## Screenshots and evidence
 
-The report file is committed, and a successful manual refresh was confirmed by the user. Capture authentic screenshots from the running Power BI Desktop application and add them to the repository, for example under `screenshots/phase7/`:
+Four authentic screenshots captured from the running Power BI Desktop report are committed under `screenshots/phase7/`:
 
-- [ ] Overview page showing the three KPI cards and charts.
-- [ ] Agency Analysis page.
-- [ ] Daily Trends page.
-- [ ] Audit Monitoring page showing ALLOWED and DENIED results and audit details.
-- [ ] Successful refresh from the project PDB, with credentials hidden.
-- [ ] Optional live demonstration showing the PDB name in SQL Developer and the corresponding Power BI report.
+- [Overview](../screenshots/phase7/phase7_overview.png)
+- [Agency Analysis](../screenshots/phase7/phase7_agency_analysis.png)
+- [Daily Trends](../screenshots/phase7/phase7_daily_trends.png)
+- [Audit Monitoring](../screenshots/phase7/phase7_audit_monitoring.png)
 
-Do not create mock screenshots or claim a screenshot exists until it has been captured from the actual application.
+The user confirmed that Home → Refresh completed without an error. For the live defence, show the project PDB in SQL Developer, then switch to the corresponding Power BI report and refresh it. Hide credentials and avoid displaying unnecessary ticket identifiers.
 
 ## Current status
 
-**Implemented:** Power BI Desktop report with four pages; Oracle reporting views created and verified at 89,078 ticket rows and 29 agency rows; audit table loaded; manual refresh completed without an error; `.pbix` committed to this repository.
+**Implemented and evidenced:** four-page Power BI Desktop report; Oracle reporting views created and verified at 89,078 ticket rows and 29 agency rows; audit table included; manual refresh completed without an error; `.pbix` committed; four authentic report-page screenshots committed.
 
-**Remaining evidence/documentation work:** capture and commit authentic Phase VII screenshots; complete the data-pipeline PNG and final presentation; finish the repository-wide README/status review and final live security demonstrations.
+**Remaining:** rehearse the live PDB-to-dashboard demonstration; complete the final presentation and email submission. The academic demonstration used the schema owner `KEVIN_ADMIN`; a dedicated read-only reporting account remains a recommended security improvement.
